@@ -3,9 +3,11 @@ import { Header } from './components/layout/Header'
 import { Menu } from './components/layout/Menu'
 import { Scene } from './components/layout/Scene'
 import { Checkout } from './components/sections/Checkout'
+import { Contact } from './components/sections/Contact'
 import { Film } from './components/sections/Film'
 import { Holding } from './components/sections/Holding'
 import { Lookbook } from './components/sections/Lookbook'
+import { Policies } from './components/sections/Policies'
 import { Shop } from './components/sections/Shop'
 import { CartButton } from './components/ui/CartButton'
 import { CartDrawer } from './components/ui/CartDrawer'
@@ -17,7 +19,7 @@ import { useSeason } from './hooks/useSeason'
 
 /*
   The app shell: reads the state (season, drop gate, page, intro, cart) and
-  places each part of the page. Sections still to come: policies, contact.
+  places each part of the page.
 */
 function App() {
   const { toggle: toggleSeason } = useSeason()
@@ -56,12 +58,15 @@ function App() {
 
   return (
     <Scene view={view} hold={hold}>
+      {live && view === 'contact' && <Contact />}
       {live && view === 'shop' && <Shop onAdd={cart.add} onOpenCart={openCart} />}
       {live && view === 'film' && <Film />}
       {live && view === 'lookbook' && <Lookbook />}
       {live && view === 'checkout' && (
         <Checkout items={cart.items} subtotal={cart.subtotal} onEditCart={openCart} />
       )}
+      {/* the policies are reachable before the drop too */}
+      {view === 'policies' && <Policies hash={hash} />}
 
       <Header
         sub={sub}
