@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useRef, useState, type ChangeEvent, type SubmitEvent } from 'react'
 import { checkout, storageKeys } from '../../config/site'
 import { provinces } from '../../data/districts'
 import { policyLinks } from '../../data/navigation'
@@ -178,7 +178,7 @@ export function Checkout({ items, subtotal, onEditCart }: CheckoutProps) {
     }
   }
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SubmitEvent) => {
     event.preventDefault()
     if (busy || !hasItems) return
     const firstWrong = validate()

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type SubmitEvent, type MouseEvent } from 'react'
 import styles from './PasswordDialog.module.css'
 
 const TEXT = {
@@ -42,7 +42,7 @@ export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SubmitEvent) => {
     event.preventDefault()
     if (onUnlock(value)) return
     setError(TEXT.wrong)

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type SubmitEvent } from 'react'
 import { drop } from '../../config/site'
 import { contactLinks, POLICIES_HREF } from '../../data/navigation'
 import { policy } from '../../data/policies'
@@ -51,7 +51,7 @@ export function Holding({
   const [busy, setBusy] = useState(false)
   const [joined, setJoined] = useState(false)
 
-  const signUp = async (event: FormEvent) => {
+  const signUp = async (event: SubmitEvent) => {
     event.preventDefault()
     const email = emailRef.current?.value.trim() ?? ''
     if (!EMAIL_PATTERN.test(email)) {
