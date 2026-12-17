@@ -1,0 +1,90 @@
+.toc {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: var(--fw-regular);
+}
+
+.toc a {
+  position: relative;
+  padding: .45rem 0 .45rem .9rem;
+  border-left: 1px solid var(--line);
+  color: var(--fg);
+  opacity: .5;
+  transition: opacity .3s, padding .3s;
+}
+
+/* the marker that grows beside the current section */
+.toc a::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--fg);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .35s;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.toc a[aria-current="true"] {
+  opacity: 1;
+  padding-left: 1.3rem;
+}
+
+.toc a[aria-current="true"]::before {
+  transform: scaleY(1);
+}
+
+/* narrow screens: a frosted tab bar across the top, underline instead of side marker */
+@media (max-width: 860px) {
+  .toc {
+    flex-direction: row;
+    z-index: 3;
+    margin-bottom: 1.4rem;
+    padding: 0 4vw;
+    background: color-mix(in srgb, var(--inv) 93%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc a {
+    flex: 1;
+    padding: .9rem .2rem;
+    text-align: center;
+    border-left: 0;
+    white-space: nowrap;
+  }
+
+  .toc a[aria-current="true"] {
+    padding-left: .2rem;
+  }
+
+  .toc a::before {
+    left: .4rem;
+    right: .4rem;
+    top: auto;
+    bottom: -1px;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .toc a[aria-current="true"]::before {
+    transform: scaleX(1);
+  }
+
+  .more {
+    display: none;
+  }
+}
