@@ -1,0 +1,121 @@
+.top {
+  position: absolute;
+  z-index: var(--z-chrome);
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.4rem var(--gutter) 0;
+  padding-top: calc(1.4rem + var(--safe-top));
+}
+
+/* the wordmark: a dark plate running in from the left edge; click to switch dawn / twilight */
+.wordmark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 50vw;
+  height: 1.5em;
+  overflow: hidden;
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  letter-spacing: var(--ls-plate);
+  margin-left: calc(-1 * var(--gutter));
+  padding: 0 0 0 var(--gutter);
+  color: var(--plate-fg);
+  background: var(--plate);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: letter-spacing .45s var(--ease-roll), background-color var(--t-theme), color var(--t-theme);
+}
+
+.wordmark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pgrain);
+  opacity: var(--plate-grain-opacity);
+  pointer-events: none;
+}
+
+.wordmark:hover,
+.wordmark:focus-visible {
+  letter-spacing: .07em;
+}
+
+.wordmark:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 6px;
+}
+
+/* the small sun logo on sub-pages, a link back home */
+.sunmini {
+  --logo: url("/logo.png");
+  --lw: var(--logo-w);
+  --ch: calc(1.4 * (var(--fs-clock) + 2 * var(--fs-small)));
+  display: block;
+  position: absolute;
+  z-index: var(--z-chrome);
+  top: calc(1.4rem + var(--safe-top) + .5rem + (var(--ch) - var(--lw) * var(--logo-h-factor)) / 2);
+  left: var(--gutter);
+  width: var(--lw);
+  aspect-ratio: var(--logo-ratio);
+  background: var(--fg);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: background-color var(--t-theme), opacity .3s;
+}
+
+.sunmini:hover {
+  opacity: .7;
+}
+
+.sunmini:focus-visible {
+  opacity: .7;
+  outline: none;
+}
+
+/* sub-pages: one long horizon line under the whole header, the sun resting on it at the left */
+.sub {
+  align-items: flex-end;
+}
+
+.sub::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: -.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sub .brand {
+  margin-bottom: -.7rem;
+}
+
+/* intro: the plate rolls in from the left, the word follows */
+.intro .wordmark {
+  animation: rollIn 1.5s var(--ease-roll) both;
+}
+
+.intro .wordmark span {
+  display: inline-block;
+  animation: followIn 1.3s var(--ease-roll) .55s both;
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes followIn {
+  from {
+    transform: translateX(-40vw);
+    opacity: 0;
+  }
+}

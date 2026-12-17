@@ -1,0 +1,25 @@
+.scene {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* film grain over everything */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: var(--gop);
+  transition: opacity var(--t-theme);
+}
+
+/* plain sky behind the sub-pages */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sky);
+}

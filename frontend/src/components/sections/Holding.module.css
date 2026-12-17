@@ -1,0 +1,170 @@
+/* the sun logo, top left: click to switch dawn / twilight */
+.logo {
+  --logo: url("/logo.png");
+  --lw: var(--logo-w);
+  --ch: calc(1.4 * (var(--fs-clock) + 2 * var(--fs-small)));
+  display: block;
+  position: absolute;
+  z-index: var(--z-chrome);
+  top: calc(1.4rem + var(--safe-top) + .5rem + (var(--ch) - var(--lw) * var(--logo-h-factor)) / 2);
+  left: var(--gutter);
+  width: var(--lw);
+  aspect-ratio: var(--logo-ratio);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--fg);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: background-color var(--t-theme), opacity var(--t-quick);
+}
+
+.logo:hover,
+.logo:focus-visible {
+  opacity: .7;
+  outline: none;
+}
+
+/* the centre: name, note, sign-up */
+.hold {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  z-index: var(--z-chrome);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(40rem, 90vw);
+  text-align: center;
+  color: var(--fg);
+  text-shadow: 0 0 14px var(--inv);
+  font-family: var(--font-body);
+  animation: appear 1s ease .4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.title {
+  margin: 0;
+  font-weight: var(--fw-regular);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: .06em;
+}
+
+.note {
+  margin: 1.2rem 0 1.7rem;
+  font-size: clamp(.95rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
+  text-wrap: balance;
+}
+
+.row {
+  display: flex;
+  gap: .9rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.hold input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 0;
+  padding: .95rem 1.1rem;
+  outline: none;
+}
+
+.hold input::placeholder {
+  color: color-mix(in srgb, var(--fg) 80%, transparent);
+  opacity: 1;
+}
+
+.hold input:focus {
+  border-color: var(--fg);
+}
+
+.join {
+  text-shadow: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 1.05rem;
+  letter-spacing: var(--ls-plate);
+  padding: 0 1.5rem;
+  background: var(--plate);
+  color: var(--plate-fg);
+  border: 1px solid var(--plate);
+  cursor: pointer;
+  transition: background var(--t-quick), color var(--t-quick), border-color var(--t-quick);
+}
+
+.join:hover,
+.join:focus-visible {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--fg);
+  outline: none;
+}
+
+.join:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.message {
+  margin-top: .6rem;
+  font-size: .95rem;
+  color: var(--fg);
+}
+
+/* the bottom line: instagram, password, policies */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  position: absolute;
+  z-index: var(--z-chrome);
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(1.6rem + var(--safe-bottom));
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: color-mix(in srgb, var(--fg) 90%, transparent);
+  text-shadow: 0 0 14px var(--inv);
+}
+
+.foot a,
+.foot button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 .1rem;
+  cursor: pointer;
+  transition: color var(--t-quick);
+}
+
+.foot a:hover,
+.foot button:hover,
+.foot a:focus-visible,
+.foot button:focus-visible {
+  color: var(--fg);
+  outline: none;
+}

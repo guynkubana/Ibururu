@@ -1,0 +1,47 @@
+.clock {
+  text-align: right;
+  font-weight: var(--fw-regular);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  padding-top: .5rem;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .9rem;
+}
+
+.time {
+  font-size: var(--fs-clock);
+}
+
+.date,
+.place {
+  font-size: var(--fs-small);
+  color: var(--mute);
+}
+
+.place {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .7rem;
+}
+
+.policies {
+  display: inline-block;
+  margin-top: .15rem;
+  font-size: var(--fs-small);
+  color: var(--mute);
+  border-bottom: 1px solid transparent;
+  transition: color var(--t-quick), border-color var(--t-quick);
+}
+
+.policies:hover,
+.policies:focus-visible {
+  color: var(--fg);
+  border-bottom-color: currentColor;
+  outline: none;
+}

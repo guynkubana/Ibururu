@@ -1,0 +1,86 @@
+/* dawn and twilight layers */
+.layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--t-theme);
+}
+
+.dawn {
+  opacity: var(--do);
+}
+
+.twilight {
+  opacity: var(--to);
+}
+
+/* sky above the horizon line, ground below it */
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--h);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  z-index: var(--z-sky);
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--h);
+  bottom: 0;
+  overflow: hidden;
+  z-index: var(--z-sky);
+}
+
+/* the rays and haze around the sun */
+.glow {
+  position: absolute;
+  left: var(--sx);
+  bottom: 0;
+  width: calc(var(--D) * 2.4);
+  height: calc(var(--D) * 2.4);
+  transform: translate(-50%, 50%);
+  animation: breathe 7s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(circle, #000 6%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 6%, transparent 68%);
+}
+
+@keyframes breathe {
+  from {
+    transform: translate(-50%, 50%) scale(1);
+  }
+
+  to {
+    transform: translate(-50%, 50%) scale(1.07);
+  }
+}
+
+/* the half sun, resting on the horizon (sinks in twilight) */
+.sun {
+  position: absolute;
+  left: var(--sx);
+  width: var(--D);
+  height: calc(var(--D) / 2);
+  margin-left: calc(var(--D) / -2);
+  border-radius: var(--sun-dome);
+  overflow: hidden;
+  transition: transform 1.2s var(--ease-roll);
+}
+
+.sky .sun {
+  bottom: 0;
+  transform: translateY(var(--sunY));
+}
+
+/* its blurred reflection in the ground */
+.ground .sun {
+  top: 0;
+  transform: scaleY(-1) translateY(var(--sunY));
+  opacity: .45;
+  filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 90%);
+  mask-image: linear-gradient(to top, #000, transparent 90%);
+}

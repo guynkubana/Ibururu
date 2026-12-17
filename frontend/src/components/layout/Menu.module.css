@@ -1,0 +1,67 @@
+.menu {
+  position: absolute;
+  z-index: var(--z-chrome);
+  left: 0;
+  right: 0;
+  bottom: calc(1.6rem + var(--safe-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.5em;
+  overflow: hidden;
+  padding: 0 var(--gutter);
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  letter-spacing: var(--ls-plate);
+  color: var(--plate-fg);
+  background: var(--plate);
+  transition: background-color var(--t-theme), color var(--t-theme);
+}
+
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pgrain);
+  opacity: var(--plate-grain-opacity);
+  pointer-events: none;
+}
+
+.menu a {
+  padding: 0 0 .04em;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-quick);
+}
+
+.menu a:hover {
+  border-bottom-color: var(--plate-fg);
+}
+
+.menu a:focus-visible {
+  outline: 2px solid var(--plate-fg);
+  outline-offset: -3px;
+}
+
+/* intro: the plate rolls in from the right, the links follow one after another (--i = link number) */
+.intro {
+  animation: rollIn 1.5s var(--ease-roll) .25s both;
+}
+
+.intro a {
+  animation: followIn 1.2s var(--ease-roll) both;
+  animation-delay: calc(.8s + var(--i) * .1s);
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes followIn {
+  from {
+    transform: translateX(40vw);
+    opacity: 0;
+  }
+}
