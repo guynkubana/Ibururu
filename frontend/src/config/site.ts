@@ -1,0 +1,75 @@
+/*
+  SITE SETTINGS
+  Values that change between your computer and the live site come from environment
+  variables (see .env.example). Everything else that is a setting lives here.
+
+  Note: every VITE_ variable ends up inside the public website code. Never put a
+  secret (like a Xentripay key) in one. The drop password is only a light gate
+  for casual visitors, not real protection.
+*/
+
+const env = import.meta.env
+
+const flag = (value: string | undefined, fallback: boolean) =>
+  value === undefined || value === '' ? fallback : value === 'true'
+
+const text = (value: string | undefined, fallback: string) => value ?? fallback
+
+/** The drop: holding page until the collection is live. */
+export const drop = {
+  /** false = holding page for everyone; true = the full site. */
+  live: flag(env.VITE_DROP_LIVE, false),
+  /** typed on the holding page, shows the live site for that browser session. */
+  password: text(env.VITE_DROP_PASSWORD, ''),
+  /** the line under IBURURU on the holding page. */
+  note: 'Collection coming soon. Leave your email and we’ll tell you first.',
+  /** form service URL that accepts a POST with an "email" field. "" = open an email draft instead. */
+  signupEndpoint: text(env.VITE_SIGNUP_ENDPOINT, ''),
+}
+
+/** Checkout and payment (Xentripay, through your own server). */
+export const checkout = {
+  /** flat delivery fee anywhere in Rwanda, in RWF (PLACEHOLDER: set your real fee). */
+  shippingRwf: 3000,
+  /** false = checkout works but only shows a preview message when someone pays. */
+  paymentReady: flag(env.VITE_PAYMENT_READY, false),
+  /** YOUR server's URL (not Xentripay directly). It replies with {"url": "..."}. */
+  paymentEndpoint: text(env.VITE_PAYMENT_ENDPOINT, ''),
+}
+
+/** Money formatting: "25,000 rwf". */
+export const currency = {
+  locale: 'en-US',
+  suffix: ' rwf',
+}
+
+/** The header clock. */
+export const clock = {
+  locale: 'en-GB',
+  timeZone: 'Africa/Kigali',
+  /** read by screen readers */
+  label: 'Local time in Kigali, Rwanda',
+  tickMs: 1000,
+}
+
+/** Keys used to remember things in the visitor's browser. Changing one forgets what was saved. */
+export const storageKeys = {
+  unlocked: 'ibururu_unlocked',
+  bag: 'ibururu-bag',
+  checkoutForm: 'ibururu-checkout',
+  orderDraft: 'ibururu-order-draft',
+}
+
+/** Timings that code needs (CSS timings are in styles/global.css). */
+export const timing = {
+  /** how long the intro animation plays, in ms. */
+  introMs: 3000,
+}
+
+/** Screen widths used by code; the CSS media queries use the same numbers. */
+export const breakpoints = {
+  small: 560,
+  album: 700,
+  phone: 760,
+  tablet: 860,
+}

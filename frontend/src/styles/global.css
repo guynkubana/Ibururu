@@ -1,0 +1,306 @@
+/* ==========================================================================
+   IBURURU global styles
+   The ONLY global stylesheet. It holds:
+     1. Palette        raw colours, named once
+     2. Design tokens  fonts, sizes, spacing, timing, layers, shared gradients
+     3. Component tokens   one-off values used by a single component's module
+     4. Themes         dawn (light) and twilight (dark), switched by data-season on <html>
+     5. Base           reset, body, links
+     6. Utilities      small classes shared by many components (.voice, .dawn, .twi, .vh)
+     7. Shared keyframes
+   Every component's own styles live next to it in a *.module.css file and use
+   only the var(--...) tokens below, never raw values.
+
+   Media query breakpoints cannot use CSS variables. The values used in the
+   modules are: 560px, 700px, 760px, 860px (the same values are in
+   src/config/site.ts as `breakpoints`, for code that needs them).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Palette ---------- */
+  --c-nuit: #1B2A41;            /* deep navy: dawn text, dawn plates */
+  --c-aube: #F5F1EA;            /* warm white: twilight text, dawn background */
+  --c-dusk: #12131C;            /* near black: twilight background */
+  --c-ink-mute: #2f3c52;        /* dawn muted text */
+  --c-blue-hour: #8DA2BC;       /* twilight muted text */
+  --c-blush: #E3C7CB;           /* page background behind everything */
+  --c-stone: #D6D0C4;           /* thumbnail fallback */
+  --c-paper: #FBF9F4;           /* polaroid paper */
+  --c-white: #fff;
+  --c-black: #000;
+
+  --c-line-dawn: rgba(27, 42, 65, .7);
+  --c-line-twilight: rgba(245, 241, 234, .6);
+  --c-veil: rgba(18, 19, 28, .35);        /* scrim behind the bag drawer */
+  --c-veil-strong: rgba(18, 19, 28, .45); /* password window backdrop, album shadow */
+  --c-veil-deep: rgba(18, 19, 28, .86);   /* magnified photo backdrop */
+  --c-error-dawn: #a8341f;
+  --c-error-twilight: #f0a08c;
+  --c-highlight: rgba(225, 175, 116, .5); /* unconfirmed policy values */
+
+  /* ---------- 2. Design tokens ---------- */
+  /* fonts */
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-voice: "Cormorant Garamond", Georgia, serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+
+  /* type scale (fluid sizes used in several places) */
+  --fs-plate: clamp(1.1rem, 2vw, 1.7rem);   /* wordmark, menu, page headings */
+  --fs-clock: clamp(1.05rem, 2vw, 1.6rem);  /* time in the header */
+  --fs-small: clamp(.85rem, 1.3vw, 1.05rem);/* date, place, small header links */
+  --ls-plate: .04em;
+
+  /* layout */
+  --gutter: 6vw;                            /* left/right page margin */
+  --hd: 9.6rem;                             /* header height: sub-pages start below it */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --content-max: 68rem;                     /* shop and checkout width */
+
+  /* logo */
+  --logo-ratio: 2500 / 2760;
+  --logo-w: clamp(2.5rem, 4.2vw, 3.2rem);
+  --logo-h-factor: 1.104;                   /* logo height / width */
+
+  /* motion */
+  --ease-roll: cubic-bezier(.5, 0, .2, 1);  /* plates, sun, drawer, pages */
+  --ease-lift: cubic-bezier(.3, .7, .3, 1); /* cards, polaroids, product info */
+  --ease-zoom: cubic-bezier(.4, 0, .1, 1);  /* picture grow / magnify */
+  --t-theme: .9s;                           /* dawn <-> twilight colour change */
+  --t-quick: .25s;
+  --t-fade: .8s;
+
+  /* layers */
+  --z-sky: 0;
+  --z-page: 1;
+  --z-grain: 2;
+  --z-chrome: 3;                            /* header, menu, holding page */
+  --z-scrim: 4;
+  --z-drawer: 5;
+  --z-modal: 6;                             /* product view, password window */
+  --z-flight: 7;                            /* picture moving between card and view, zoom layer */
+
+  /* film grain textures (dark grain on light, light grain on dark) */
+  --gk: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gw: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --plate-grain-opacity: .55;
+
+  /* the horizon: sky, ground, sun and glow */
+  --D: min(46vw, 70svh);                    /* sun diameter */
+  --sx: 62%;                                /* sun position across */
+  --h: 66%;                                 /* horizon height (sky share) */
+  --g-sky-dawn: linear-gradient(180deg, #D3D6DB 0, #DCD6DC 28%, #E3C7CB 60%, #EED6C4 86%, #F5E4D0 100%);
+  --g-sky-twilight: linear-gradient(180deg, #12131C 0, #1B2A41 34%, #4A3B4E 68%, #8B5742 100%);
+  --g-ground-dawn: linear-gradient(180deg, #E6DCD0 0, #D6D0C4 100%);
+  --g-ground-twilight: linear-gradient(180deg, #3a2a30 0, #12131C 70%);
+  --g-sun-dawn: radial-gradient(circle at 50% 100%, #FDF0DC 0, #F4D7A6 28%, #E1AF74 56%, #E3C7CB 100%);
+  --g-sun-twilight: radial-gradient(circle at 50% 100%, #D9A27F 0, #C98B6F 30%, #A06A42 60%, #5C2E3B 100%);
+  --g-glow-dawn: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 244, 222, .55) 0 3deg, transparent 3deg 11deg), radial-gradient(circle, rgba(247, 214, 160, .95) 0, rgba(241, 205, 154, .4) 30%, transparent 62%);
+  --g-glow-twilight: repeating-conic-gradient(from 0deg at 50% 50%, rgba(201, 139, 111, .35) 0 3deg, transparent 3deg 11deg), radial-gradient(circle, rgba(201, 139, 111, .85) 0, rgba(160, 106, 66, .4) 30%, transparent 62%);
+  --sun-dome: 50% 50% 0 0 / 100% 100% 0 0;  /* half-circle shape */
+
+  /* ---------- 3. Component tokens ---------- */
+  /* shadows */
+  --sh-card: 0 .9rem 1.6rem rgba(0, 0, 0, .2);
+  --sh-polaroid: 0 .35rem .9rem rgba(0, 0, 0, .28);
+  --sh-polaroid-hover: 0 .7rem 1.4rem rgba(0, 0, 0, .32);
+  --sh-zoom: 0 .4rem 1rem rgba(0, 0, 0, .3);
+  --sh-zoom-open: 0 1.4rem 3.4rem rgba(0, 0, 0, .5);
+  --sh-tape: 0 1px 2px rgba(0, 0, 0, .15);
+  --sh-coil: drop-shadow(0 .15rem .12rem rgba(0, 0, 0, .5));
+  --g-page-shade-right: linear-gradient(90deg, rgba(0, 0, 0, .18), transparent 8%);
+  --g-page-shade-left: linear-gradient(270deg, rgba(0, 0, 0, .18), transparent 8%);
+
+  /* lookbook album */
+  --c-tape: rgba(222, 210, 180, .72);
+  --c-coil-dark: #3b4046;
+  --c-coil-wire: #a7aeb4;
+  --c-coil-shine: var(--c-white);
+  --c-hole: #05060a;
+  --c-hole-rim-dark: rgba(0, 0, 0, .3);
+  --c-hole-rim-light: rgba(255, 255, 255, .3);
+  --c-hole-rim-light-cover: rgba(255, 255, 255, .28);
+  --page-turn: perspective(2400px);
+  --t-page: 1.1s;
+
+  /* checkout dropdown options (always light, for readability) */
+  --c-option-fg: var(--c-nuit);
+  --c-option-bg: var(--c-aube);
+
+  /* ---------- 4. Theme: dawn (default) ---------- */
+  --fg: var(--c-nuit);
+  --mute: var(--c-ink-mute);
+  --line: var(--c-line-dawn);
+  --do: 1;                                  /* dawn layer opacity */
+  --to: 0;                                  /* twilight layer opacity */
+  --sunY: 0%;                               /* how far the sun has sunk */
+  --vw: var(--fw-light);                    /* .voice font weight */
+  --di: inline;                             /* .dawn display */
+  --ti: none;                               /* .twi display */
+  --grain: var(--gk);
+  --inv: var(--c-aube);                     /* background colour of panels */
+  --gop: .5;                                /* grain opacity */
+  --plate: var(--c-nuit);                   /* wordmark / menu / drawer background */
+  --plate-fg: var(--c-aube);
+  --pgrain: var(--gw);
+  --err: var(--c-error-dawn);
+  --hr: var(--c-hole-rim-dark);
+  --hr-cover: var(--c-hole-rim-light-cover);
+
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --D: min(80vw, 50svh);
+    --sx: 50%;
+  }
+}
+
+/* ---------- 4. Theme: twilight ---------- */
+/* twilight follows the device's dark mode unless dawn was picked... */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-season="dawn"]) {
+    --fg: var(--c-aube);
+    --mute: var(--c-blue-hour);
+    --line: var(--c-line-twilight);
+    --do: 0;
+    --to: 1;
+    --sunY: 58%;
+    --vw: var(--fw-regular);
+    --di: none;
+    --ti: inline;
+    --grain: var(--gw);
+    --inv: var(--c-dusk);
+    --gop: .42;
+    --plate: var(--c-aube);
+    --plate-fg: var(--c-nuit);
+    --pgrain: var(--gk);
+    --err: var(--c-error-twilight);
+    --hr: var(--c-hole-rim-light);
+    --hr-cover: var(--c-hole-rim-dark);
+    color-scheme: dark;
+  }
+}
+
+/* ...or set by the season switch */
+:root[data-season="twilight"] {
+  --fg: var(--c-aube);
+  --mute: var(--c-blue-hour);
+  --line: var(--c-line-twilight);
+  --do: 0;
+  --to: 1;
+  --sunY: 58%;
+  --vw: var(--fw-regular);
+  --di: none;
+  --ti: inline;
+  --grain: var(--gw);
+  --inv: var(--c-dusk);
+  --gop: .42;
+  --plate: var(--c-aube);
+  --plate-fg: var(--c-nuit);
+  --pgrain: var(--gk);
+  --err: var(--c-error-twilight);
+  --hr: var(--c-hole-rim-light);
+  --hr-cover: var(--c-hole-rim-dark);
+  color-scheme: dark;
+}
+
+:root[data-season="dawn"] {
+  --fg: var(--c-nuit);
+  --mute: var(--c-ink-mute);
+  --line: var(--c-line-dawn);
+  --do: 1;
+  --to: 0;
+  --sunY: 0%;
+  --vw: var(--fw-light);
+  --di: inline;
+  --ti: none;
+  --grain: var(--gk);
+  --inv: var(--c-aube);
+  --gop: .5;
+  --plate: var(--c-nuit);
+  --plate-fg: var(--c-aube);
+  --pgrain: var(--gw);
+  --err: var(--c-error-dawn);
+  --hr: var(--c-hole-rim-dark);
+  --hr-cover: var(--c-hole-rim-light-cover);
+  color-scheme: light;
+}
+
+/* ---------- 5. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--c-blush);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: var(--fw-light);
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+i,
+em {
+  font-style: normal;
+}
+
+/* ---------- 6. Utilities ---------- */
+/* the second typeface, used for the "voice" words */
+.voice {
+  font-family: var(--font-voice);
+  font-style: normal;
+  font-weight: var(--vw);
+}
+
+/* show only in dawn / only in twilight */
+.dawn {
+  display: var(--di);
+}
+
+.twi {
+  display: var(--ti);
+}
+
+/* visually hidden, still read by screen readers */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 7. Shared keyframes ---------- */
+/* sub-pages fade in */
+@keyframes cin {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
