@@ -1,0 +1,30 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font: inherit;
+  font-size: inherit;
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 5px;
+}
