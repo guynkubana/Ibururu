@@ -1,0 +1,93 @@
+.card {
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* every second card sits a little lower: an editorial, staggered grid */
+.card:nth-child(even) {
+  margin-top: 2.6rem;
+}
+
+@media (max-width: 560px) {
+  .card:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* (rules below start with .card so they don't follow the picture when it zooms out of the card) */
+.card .picture {
+  transition: transform .5s var(--ease-lift), box-shadow .5s;
+}
+
+/* hover or focus: the card lifts and its sun rises */
+.card:not(.soldOutCard):hover .picture,
+.card:not(.soldOutCard):focus-visible .picture {
+  transform: translateY(-.35rem);
+  box-shadow: var(--sh-card);
+}
+
+.card:not(.soldOutCard):hover .picture,
+.card:not(.soldOutCard):focus-within .picture {
+  --k: calc(var(--k0) * .3);
+}
+
+.card:focus-visible .picture {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.soldOutCard .picture {
+  opacity: .8;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.soldOut {
+  position: absolute;
+  right: .9rem;
+  bottom: .7rem;
+  z-index: 3;
+  font-size: 1.2rem;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: .9rem;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.3;
+}
+
+.price {
+  color: var(--mute);
+  font-size: .9em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* one dot per colour */
+.dots {
+  display: flex;
+  gap: .4rem;
+  margin-top: .55rem;
+  min-height: .8rem;
+}
+
+.dots i {
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
