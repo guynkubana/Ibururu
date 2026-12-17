@@ -1,0 +1,97 @@
+.page {
+  display: flex;
+  position: absolute;
+  inset: calc(var(--hd) + var(--safe-top)) 0 0;
+  z-index: var(--z-page);
+  overflow-y: auto;
+  padding: 1rem 0 3rem;
+  animation: appear var(--t-fade) ease both;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* the row scrolls sideways, snapping to each video */
+.row {
+  display: flex;
+  gap: 1.6rem;
+  width: 100%;
+  margin-block: auto;
+  padding: 0 var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+
+.video {
+  flex: 0 0 88vw;
+  aspect-ratio: 16 / 9;
+  scroll-snap-align: start;
+  --D: 30cqw;
+}
+
+/* a playing video replaces its poster (same box as the poster) */
+.playing {
+  position: relative;
+  overflow: hidden;
+}
+
+.video video {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--c-black);
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: -2.1rem 0 0 -2.1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--t-quick), color var(--t-quick), transform var(--t-quick);
+}
+
+.play svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+  margin-left: .15rem;
+}
+
+.play:hover,
+.play:focus-visible {
+  background: var(--fg);
+  color: var(--inv);
+  transform: scale(1.06);
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
