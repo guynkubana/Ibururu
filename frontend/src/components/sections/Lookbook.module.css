@@ -1,0 +1,211 @@
+.page {
+  display: flex;
+  position: absolute;
+  inset: calc(var(--hd) + var(--safe-top)) 0 0;
+  z-index: var(--z-page);
+  overflow: hidden;
+  padding: 2.4rem var(--gutter) 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: appear var(--t-fade) ease both;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* the album: an open book is 8:5, so each page is 4:5 */
+.album {
+  position: relative;
+  width: min(88vw, calc(62svh * 1.6));
+  aspect-ratio: 8 / 5;
+}
+
+.shadow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -3%;
+  height: 10%;
+  background: var(--c-veil-strong);
+  filter: blur(22px);
+  border-radius: 50%;
+  transition: transform var(--t-page) var(--ease-roll);
+}
+
+.book {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  transition: transform var(--t-page) var(--ease-roll);
+}
+
+/* closed on the cover it sits right of centre, closed on the back left of centre */
+.album[data-stage="closed"] .book {
+  transform: translateX(-25%);
+}
+
+.album[data-stage="end"] .book {
+  transform: translateX(25%);
+}
+
+.album[data-stage="closed"] .shadow,
+.album[data-stage="end"] .shadow {
+  transform: scaleX(.5);
+}
+
+/* a leaf: a right-hand page that turns over to the left */
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: var(--page-turn) rotateY(0deg);
+  transition: transform var(--t-page) var(--ease-roll);
+  cursor: pointer;
+}
+
+.turned {
+  transform: var(--page-turn) rotateY(-180deg);
+}
+
+/* the closed cover lifts a little on hover, inviting a click */
+.album[data-stage="closed"] .leaf:first-child:hover {
+  transform: var(--page-turn) rotateY(-12deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* a soft shade along the spine */
+.right::after,
+.left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.right::after {
+  background: var(--g-page-shade-right);
+}
+
+.left::after {
+  background: var(--g-page-shade-left);
+}
+
+.cover {
+  container-type: size;
+  overflow: hidden;
+  background: var(--plate);
+  transition: background-color var(--t-theme);
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pgrain);
+  opacity: var(--plate-grain-opacity);
+  pointer-events: none;
+}
+
+.logo {
+  --logo: url("/logo.png");
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--logo-w);
+  aspect-ratio: var(--logo-ratio);
+  transform: translate(-50%, -50%);
+  background: var(--plate-fg);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: background-color var(--t-theme);
+}
+
+/* a page of polaroids */
+.paper {
+  background: var(--inv);
+  overflow: hidden;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  transition: background-color var(--t-theme);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 2.6rem;
+  margin-top: 1.6rem;
+}
+
+.turn {
+  display: grid;
+  place-items: center;
+  padding: .6rem;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--t-quick);
+}
+
+.turn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.turn[aria-disabled="true"] {
+  opacity: .25;
+  pointer-events: none;
+}
+
+.turn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .album {
+    width: 96vw;
+  }
+}
