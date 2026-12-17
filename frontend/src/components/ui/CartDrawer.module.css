@@ -1,0 +1,224 @@
+/* the dimmed page behind the drawer */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background: var(--c-veil);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+
+.scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  --dl: color-mix(in srgb, var(--plate-fg) 28%, transparent);
+  position: absolute;
+  z-index: var(--z-drawer);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(24rem, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--plate);
+  color: var(--plate-fg);
+  padding: calc(1.4rem + var(--safe-top)) 1.6rem calc(1.4rem + var(--safe-bottom));
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .6s var(--ease-roll), visibility 0s .6s, background-color var(--t-theme), color var(--t-theme);
+}
+
+.drawer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pgrain);
+  opacity: var(--plate-grain-opacity);
+  pointer-events: none;
+}
+
+.drawer > * {
+  position: relative;
+}
+
+.drawer.open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: var(--fw-regular);
+}
+
+/* bag icon and count instead of a title */
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: 1.5rem;
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.title svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.close {
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0 .2rem;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 1.2rem 0;
+  border-top: 1px solid var(--dl);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--dl);
+  font-weight: var(--fw-regular);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* the colour chosen, as a small block */
+.swatch {
+  flex: none;
+  width: 2.6rem;
+  height: 3.2rem;
+  border-radius: 0;
+  background: var(--m, var(--c-stone));
+  border: 1px solid var(--dl);
+}
+
+.details {
+  flex: 1;
+}
+
+.options {
+  opacity: .7;
+  font-size: .95rem;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  margin-top: .4rem;
+}
+
+.quantity button {
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--dl);
+  cursor: pointer;
+}
+
+.quantity button:hover,
+.quantity button:focus-visible {
+  border-color: currentColor;
+  outline: none;
+}
+
+.quantity span {
+  min-width: 1.8rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+}
+
+.lineTotal {
+  opacity: .7;
+  font-size: .95rem;
+}
+
+.remove {
+  font: inherit;
+  font-size: .95rem;
+  color: inherit;
+  opacity: .7;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  opacity: 1;
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.empty {
+  padding: 1.4rem 0;
+  font-size: 1.3rem;
+  opacity: .8;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: var(--fw-regular);
+  margin-bottom: 1.1rem;
+}
+
+/* the checkout button, in the drawer's own colours */
+.drawer .checkout {
+  width: 100%;
+  justify-content: center;
+  border-color: var(--plate-fg);
+  color: var(--plate-fg);
+}
+
+.drawer .checkout:hover,
+.drawer .checkout:focus-visible {
+  background: var(--plate-fg);
+  color: var(--plate);
+}
+
+.note {
+  margin-top: .8rem;
+  font-size: .9rem;
+  opacity: .7;
+  text-align: center;
+}
