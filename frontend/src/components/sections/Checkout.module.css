@@ -1,0 +1,339 @@
+/* its own page: details on the left, the order on the right */
+.page {
+  display: block;
+  position: absolute;
+  inset: calc(var(--hd) + var(--safe-top)) 0 0;
+  z-index: var(--z-page);
+  overflow-y: auto;
+  padding: 1.5rem var(--gutter) 4rem;
+  animation: appear var(--t-fade) ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0 0 2.2rem;
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-regular);
+}
+
+.head :global(.voice) {
+  font-size: 1.2em;
+}
+
+.back {
+  font-size: 1rem;
+  color: var(--mute);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-quick), color var(--t-quick);
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+  outline: none;
+}
+
+.previewBanner {
+  margin: 0 0 1.8rem;
+  padding: .8rem 1rem;
+  border: 1px dashed var(--line);
+  font-size: .95rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+}
+
+.empty {
+  padding: 3rem 0;
+  text-align: center;
+  font-weight: var(--fw-regular);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* the three numbered steps */
+.set {
+  border: 0;
+  margin: 0 0 2.4rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.set legend {
+  padding: 0;
+  margin-bottom: 1.1rem;
+  font-size: 1.35rem;
+  font-weight: var(--fw-regular);
+}
+
+.set legend span {
+  display: inline-block;
+  width: 1.8rem;
+  color: var(--mute);
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field > label {
+  display: block;
+  font-size: .9rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+  margin-bottom: .1rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: var(--fw-regular);
+  color: var(--fg);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: .55rem 0;
+  outline: none;
+  transition: border-color var(--t-quick), box-shadow var(--t-quick);
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-bottom-color: var(--fg);
+  box-shadow: 0 1px 0 var(--fg);
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: var(--err);
+}
+
+/* the district dropdown, with a drawn arrow */
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.6rem;
+  cursor: pointer;
+}
+
+.select select option,
+.select select optgroup {
+  color: var(--c-option-fg);
+  background: var(--c-option-bg);
+}
+
+.select::after {
+  content: "";
+  position: absolute;
+  right: .25rem;
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  margin-top: -.4rem;
+  border-right: 1.5px solid var(--fg);
+  border-bottom: 1.5px solid var(--fg);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* phone fields with +250 in front */
+.prefixed {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  transition: border-color var(--t-quick), box-shadow var(--t-quick);
+}
+
+.prefixed:focus-within {
+  border-bottom-color: var(--fg);
+  box-shadow: 0 1px 0 var(--fg);
+}
+
+.prefixed:has([aria-invalid="true"]) {
+  border-bottom-color: var(--err);
+}
+
+.prefixed input {
+  border: 0;
+  box-shadow: none !important;
+}
+
+.prefix {
+  padding-right: .6rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+}
+
+.error {
+  min-height: 0;
+  margin-top: .3rem;
+  font-size: .88rem;
+  font-weight: var(--fw-regular);
+  color: var(--err);
+}
+
+.check {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  cursor: pointer;
+  margin: .3rem 0 1rem;
+  font-size: .98rem;
+  font-weight: var(--fw-regular);
+}
+
+.check input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: .2rem 0 0;
+  accent-color: var(--fg);
+}
+
+/* delivery and payment choices: boxes with a round dot */
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: .7rem;
+  padding: .95rem 1rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color var(--t-quick), background var(--t-quick);
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dot {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.option:has(input:checked) {
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.option:has(input:checked) .dot::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.option:focus-within {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--fw-regular);
+}
+
+.optionText small {
+  display: block;
+  color: var(--mute);
+  font-size: .9rem;
+}
+
+.optionPrice {
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: .3rem 0 1rem;
+  font-size: .92rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+}
+
+.pay {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.15rem;
+  padding: 1.05rem 1.5rem;
+}
+
+.message {
+  margin-top: 1rem;
+  font-size: .98rem;
+  font-weight: var(--fw-regular);
+  outline: none;
+}
+
+.previewMessage {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--inv) 70%, transparent);
+}
+
+.legal {
+  margin: 1rem 0 0;
+  font-size: .88rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+}
+
+.legal a {
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding-inline: 5vw;
+  }
+}
