@@ -1,3 +1,4 @@
+import type { HTMLAttributes, Ref } from 'react'
 import styles from './Horizon.module.css'
 
 interface LayersProps {
@@ -19,15 +20,22 @@ export function Layers({ dawn, twilight }: LayersProps) {
 
 const SUN = { dawn: 'var(--g-sun-dawn)', twilight: 'var(--g-sun-twilight)' }
 
-/** The big horizon behind the home and holding pages: sky, glowing sun, ground with its reflection. */
-export function Horizon() {
+interface HorizonProps {
+  /** the rays around the sun (only on the big home horizon) */
+  glow?: boolean
+}
+
+/** Sky, sun, ground and the sun's reflection. Full screen on the home page, small inside a SunFrame. */
+export function Horizon({ glow = true }: HorizonProps) {
   return (
     <>
       <div className={styles.sky}>
         <Layers dawn="var(--g-sky-dawn)" twilight="var(--g-sky-twilight)" />
-        <div className={styles.glow}>
-          <Layers dawn="var(--g-glow-dawn)" twilight="var(--g-glow-twilight)" />
-        </div>
+        {glow && (
+          <div className={styles.glow}>
+            <Layers dawn="var(--g-glow-dawn)" twilight="var(--g-glow-twilight)" />
+          </div>
+        )}
         <div className={styles.sun}>
           <Layers {...SUN} />
         </div>
@@ -39,5 +47,23 @@ export function Horizon() {
         </div>
       </div>
     </>
+  )
+}
+
+interface SunFrameProps extends HTMLAttributes<HTMLDivElement> {
+  ref?: Ref<HTMLDivElement>
+}
+
+/**
+ * A small framed horizon (the picture on a product card, gallery, film poster…).
+ * Set --k0 on it (or a parent) to say how far the sun has sunk, e.g. style={{ '--k0': '40%' }}.
+ * Children (a photo, a label) sit on top.
+ */
+export function SunFrame({ className, children, ref, ...rest }: SunFrameProps) {
+  return (
+    <div ref={ref} className={className ? `${styles.frame} ${className}` : styles.frame} {...rest}>
+      <Horizon glow={false} />
+      {children}
+    </div>
   )
 }
