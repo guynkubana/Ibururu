@@ -1,0 +1,89 @@
+/* the column of coils down the middle of the book */
+.rings {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: 8%;
+  width: 0;
+  z-index: 200;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.segment {
+  flex: 1 1 0;
+  position: relative;
+}
+
+.coil {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(2.5cqw + 1.6rem);
+  height: 1.6rem;
+  margin: -.8rem 0 0 calc(-1.25cqw - .8rem);
+  overflow: visible;
+  filter: var(--sh-coil);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 .6rem, #000 calc(100% - .6rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 .6rem, #000 calc(100% - .6rem), transparent 100%);
+  clip-path: inset(-10px 0 -10px 0);
+  transition: clip-path var(--t-page) var(--ease-roll);
+}
+
+/* closed on the cover: only the right half shows; closed on the back: only the left half */
+.closed .coil {
+  clip-path: inset(-10px 0 -10px calc(50% - .3rem));
+}
+
+.end .coil {
+  clip-path: inset(-10px calc(50% - .3rem) -10px 0);
+}
+
+.coil path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.shadow {
+  stroke: var(--c-coil-dark);
+  stroke-width: 4px;
+}
+
+.wire {
+  stroke: var(--c-coil-wire);
+  stroke-width: 3px;
+}
+
+.shine {
+  stroke: var(--c-coil-shine);
+  stroke-width: 1px;
+  opacity: .95;
+}
+
+/* punched holes: a dark hole with a soft rim, repeated once per coil */
+.holes {
+  --rim: var(--hr);
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 1.6rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse .44rem .26rem at 50% 50%, var(--c-hole) 0 90%, transparent 100%),
+    radial-gradient(ellipse .58rem .37rem at 50% 50%, var(--rim) 0 100%, transparent 100%);
+  background-size: 100% calc(100% / var(--rows));
+  background-repeat: repeat-y;
+}
+
+.coverHoles {
+  --rim: var(--hr-cover);
+}
+
+.right {
+  left: 2.5%;
+}
+
+.left {
+  right: 2.5%;
+}
