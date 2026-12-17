@@ -1,0 +1,78 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-flight);
+  pointer-events: none;
+}
+
+.layer.on {
+  pointer-events: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--c-veil-deep);
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.on .backdrop {
+  opacity: 1;
+}
+
+/* the magnified polaroid (a copy of the one on the page) */
+.layer .zoomed {
+  position: absolute;
+  margin: 0;
+  cursor: default;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform var(--t-fade) var(--ease-zoom), box-shadow var(--t-fade);
+  box-shadow: var(--sh-zoom);
+}
+
+.on .zoomed {
+  box-shadow: var(--sh-zoom-open);
+}
+
+/* the x appears once the photo has arrived */
+.close {
+  position: absolute;
+  top: calc(1rem + var(--safe-top));
+  right: 1.4rem;
+  display: grid;
+  place-items: center;
+  padding: .8rem;
+  color: var(--c-aube);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+
+.closable .close {
+  opacity: .85;
+  pointer-events: auto;
+}
+
+.closable .close:hover,
+.close:focus-visible {
+  opacity: 1;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--c-aube);
+  outline-offset: -2px;
+}
+
+.close svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
