@@ -1,0 +1,142 @@
+/* its own page, in the same light */
+.page {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-page);
+  overflow-y: auto;
+  padding: calc(var(--hd) + 1rem) var(--gutter) 3rem;
+  animation: appear var(--t-fade) ease both;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin: auto;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 2.4rem;
+  margin-bottom: 2.2rem;
+}
+
+.icons a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  color: var(--mute);
+  transition: color .3s;
+}
+
+.icons a:hover,
+.icons a:focus-visible {
+  color: var(--fg);
+}
+
+.icons svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form input,
+.form textarea {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--fw-regular);
+  color: var(--fg);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: .85rem 0 .5rem;
+  outline: none;
+  resize: none;
+  width: 100%;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.form input:focus,
+.form textarea:focus {
+  box-shadow: 0 1px 0 var(--fg);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.note {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+  max-width: 14rem;
+  line-height: 1.3;
+}
+
+.legal {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2.6rem;
+  font-size: .9rem;
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+}
+
+.legal a:hover,
+.legal a:focus-visible {
+  color: var(--fg);
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: var(--hd);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
