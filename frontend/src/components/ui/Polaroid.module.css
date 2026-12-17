@@ -1,0 +1,58 @@
+.polaroid {
+  position: absolute;
+  aspect-ratio: 1 / 1.22;
+  padding: 0;
+  border: 0;
+  background: var(--c-paper);
+  box-shadow: var(--sh-polaroid);
+  transform: rotate(var(--r));
+  transition: transform .35s var(--ease-lift), box-shadow .35s;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(var(--r)) scale(1.04);
+  z-index: 5;
+  box-shadow: var(--sh-polaroid-hover);
+}
+
+.polaroid:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* the photo area: a white border, wider at the bottom */
+.photo {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  bottom: 21%;
+  aspect-ratio: auto;
+  border: 0;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a strip of tape across the top */
+.taped::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -.6rem;
+  left: 50%;
+  width: 36%;
+  height: 1.2rem;
+  margin-left: -18%;
+  background: var(--c-tape);
+  transform: rotate(-3deg);
+  box-shadow: var(--sh-tape);
+}
