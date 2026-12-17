@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { Header } from './components/layout/Header'
 import { Menu } from './components/layout/Menu'
 import { Scene } from './components/layout/Scene'
+import { Checkout } from './components/sections/Checkout'
 import { Holding } from './components/sections/Holding'
 import { Shop } from './components/sections/Shop'
 import { CartButton } from './components/ui/CartButton'
@@ -14,8 +15,8 @@ import { useSeason } from './hooks/useSeason'
 
 /*
   The app shell: reads the state (season, drop gate, page, intro, cart) and
-  places each part of the page. Sections still to come: checkout, film,
-  lookbook, policies, contact.
+  places each part of the page. Sections still to come: film, lookbook,
+  policies, contact.
 */
 function App() {
   const { toggle: toggleSeason } = useSeason()
@@ -55,6 +56,9 @@ function App() {
   return (
     <Scene view={view} hold={hold}>
       {live && view === 'shop' && <Shop onAdd={cart.add} onOpenCart={openCart} />}
+      {live && view === 'checkout' && (
+        <Checkout items={cart.items} subtotal={cart.subtotal} onEditCart={openCart} />
+      )}
 
       <Header
         sub={sub}
