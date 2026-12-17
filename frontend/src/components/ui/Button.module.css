@@ -1,0 +1,48 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  border: 1px solid var(--fg);
+  padding: .8rem 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--t-quick), color var(--t-quick);
+}
+
+/* the arrow, which nudges right on hover */
+.btn::after {
+  content: "\2192";
+  transition: transform var(--t-quick);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--fg);
+  color: var(--inv);
+}
+
+.btn:hover::after {
+  transform: translateX(5px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn[aria-disabled="true"] {
+  opacity: .35;
+  pointer-events: none;
+}
+
+button.btn {
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--fg);
+  background: none;
+  cursor: pointer;
+}
