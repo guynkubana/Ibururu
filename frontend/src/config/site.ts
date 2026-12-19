@@ -4,8 +4,8 @@
   variables (see .env.example). Everything else that is a setting lives here.
 
   Note: every VITE_ variable ends up inside the public website code. Never put a
-  secret (like a Xentripay key) in one. The drop password is only a light gate
-  for casual visitors, not real protection.
+  secret (like a Xentripay key) in one. The drop password is kept only as a
+  fingerprint, but the gate is still a light one for casual visitors, not real protection.
 */
 
 const env = import.meta.env
@@ -19,8 +19,11 @@ const text = (value: string | undefined, fallback: string) => value ?? fallback
 export const drop = {
   /** false = holding page for everyone; true = the full site. */
   live: flag(env.VITE_DROP_LIVE, false),
-  /** typed on the holding page, shows the live site for that browser session. */
-  password: text(env.VITE_DROP_PASSWORD, ''),
+  /**
+   * Fingerprint of the password typed on the holding page (shows the live site for
+   * that browser session). Made with `npm run hash-password`; "" = no password works.
+   */
+  passwordHash: text(env.VITE_DROP_PASSWORD_HASH, ''),
   /** the line under IBURURU on the holding page. */
   note: 'Collection coming soon. Leave your email and we’ll tell you first.',
   /** form service URL that accepts a POST with an "email" field. "" = open an email draft instead. */
