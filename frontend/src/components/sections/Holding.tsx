@@ -31,7 +31,7 @@ interface HoldingProps {
   dialogOpen: boolean
   onOpenDialog: () => void
   onCloseDialog: () => void
-  onUnlock: (password: string) => boolean
+  onUnlock: (password: string) => Promise<boolean>
   onToggleSeason: () => void
 }
 

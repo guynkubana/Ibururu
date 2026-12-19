@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { drop, storageKeys } from '../config/site'
+import { checkPassword } from '../utils/passwordHash'
 
 function readUnlocked(): boolean {
   try {
@@ -16,9 +17,9 @@ function readUnlocked(): boolean {
 export function useDropGate() {
   const [unlocked, setUnlocked] = useState(readUnlocked)
 
-  /** Returns true when the password is right (and opens the site). */
-  const unlock = useCallback((password: string) => {
-    if (!drop.password || password !== drop.password) return false
+  /** Resolves true when the password is right (and opens the site). */
+  const unlock = useCallback(async (password: string) => {
+    if (!(await checkPassword(password, drop.passwordHash))) return false
     setUnlocked(true)
     try {
       sessionStorage.setItem(storageKeys.unlocked, 'true')

@@ -43,8 +43,8 @@ function App() {
   const showCartButton = live && (view === 'shop' || cart.count > 0)
 
   const tryUnlock = useCallback(
-    (password: string) => {
-      if (!unlock(password)) return false
+    async (password: string) => {
+      if (!(await unlock(password))) return false
       setPasswordOpen(false)
       playIntro()
       return true

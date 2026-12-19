@@ -17,8 +17,8 @@ const FOCUS_DELAY_MS = 30
 
 interface PasswordDialogProps {
   onClose: () => void
-  /** returns true when the password is right */
-  onUnlock: (password: string) => boolean
+  /** resolves true when the password is right */
+  onUnlock: (password: string) => Promise<boolean>
 }
 
 /** The private-access window on the holding page. Mounted only while open, so it always starts empty. */
@@ -42,9 +42,9 @@ export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const submit = (event: SubmitEvent) => {
+  const submit = async (event: SubmitEvent) => {
     event.preventDefault()
-    if (onUnlock(value)) return
+    if (await onUnlock(value)) return
     setError(TEXT.wrong)
     // restart the shake animation
     const card = cardRef.current
