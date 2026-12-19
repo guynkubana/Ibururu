@@ -23,7 +23,7 @@ so it never reaches GitHub.
 | Setting | What it does |
 | --- | --- |
 | `VITE_DROP_LIVE` | `false` = holding page for everyone, `true` = the full site |
-| `VITE_DROP_PASSWORD` | typed on the holding page to preview the live site |
+| `VITE_DROP_PASSWORD_HASH` | fingerprint of the password typed on the holding page to preview the live site (see below) |
 | `VITE_SIGNUP_ENDPOINT` | form service for the email sign-up (empty = opens an email draft) |
 | `VITE_PAYMENT_READY` | `true` once the payment server is running |
 | `VITE_PAYMENT_ENDPOINT` | the payment server's address |
@@ -34,6 +34,18 @@ privacy before launch, use your host's password protection. Never put a secret
 key (such as Xentripay's) in this folder: it belongs on the payment server only.
 
 Vite restarts by itself when `.env.local` changes.
+
+### Setting or changing the drop password
+
+The website never holds the password itself, only a fingerprint of it.
+
+1. In `frontend/`, run `npm run hash-password`, type the new password twice
+   (nothing shows while you type; at least 12 characters, e.g. three or four random words).
+2. Copy the printed `VITE_DROP_PASSWORD_HASH=…` line into `.env.local`, replacing the old one.
+3. On the live site, put the same value in your host's environment settings and redeploy.
+
+Empty or missing = no password opens the site. The check needs https (or localhost),
+so opening the dev server from a phone by its network address won't unlock.
 
 ## Everyday changes
 
