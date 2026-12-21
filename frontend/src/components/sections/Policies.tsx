@@ -217,7 +217,7 @@ function PoliciesPage({ hash }: { hash: string }) {
             <p>
               You can ask us to show you the data we hold about you, to correct it, to delete it, or to stop using
               it for marketing. Write to us at{' '}
-              <a href={contactLinks.email.href}>
+              <a href={contactLinks.email.href} target="_blank" rel="noopener">
                 <Value name="email" />
               </a>{' '}
               and we will reply. If you are not happy with how we handle your data, you can also complain to
@@ -241,7 +241,7 @@ function PoliciesPage({ hash }: { hash: string }) {
             <ul>
               <li>
                 Email:{' '}
-                <a href={contactLinks.email.href}>
+                <a href={contactLinks.email.href} target="_blank" rel="noopener">
                   <Value name="email" />
                 </a>
               </li>
