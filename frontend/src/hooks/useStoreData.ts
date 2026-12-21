@@ -55,14 +55,14 @@ export function useStoreData() {
     if (loadedAt.current !== 0) loadedAt.current = 1
   }, [])
 
-  const products = useMemo(() => toStoreProducts(loaded.list, mugikari.storeKeyProductId), [loaded.list])
+  const products = useMemo(() => toStoreProducts(loaded.list), [loaded.list])
 
   return {
     status: loaded.status,
     store: loaded.store,
     products,
-    /** the owner has opened the site (the store key product is listed) */
-    storeOpen: isStoreOpen(loaded.list, mugikari.storeKeyProductId),
+    /** the owner has opened the site (Coming Soon Mode is off) */
+    storeOpen: isStoreOpen(loaded.store),
     retry,
     refresh,
     expire,
