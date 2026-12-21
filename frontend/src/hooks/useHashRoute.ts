@@ -30,10 +30,11 @@ function viewFor(hash: string, live: boolean): View {
 /**
  * Reads the address hash. While the site is not live, typed page addresses
  * (#shop, #contact…) are ignored and removed; the policies stay reachable.
+ * Until the drop gate has decided, the address is left alone.
  */
-function readHash(live: boolean): string {
+function readHash(live: boolean, decided: boolean): string {
   const hash = window.location.hash
-  if (!live && hash && hash !== HOME_HREF && !isPolicyHash(hash)) {
+  if (decided && !live && hash && hash !== HOME_HREF && !isPolicyHash(hash)) {
     try {
       history.replaceState(null, '', window.location.pathname + window.location.search)
     } catch {
@@ -44,15 +45,22 @@ function readHash(live: boolean): string {
   return hash
 }
 
-/** Which page to show, from the address hash. */
-export function useHashRoute(live: boolean) {
-  const [hash, setHash] = useState(() => readHash(live))
+/** Which page to show, from the address hash. Shows home until the drop gate has decided. */
+export function useHashRoute(live: boolean, decided = true) {
+  const [hash, setHash] = useState(() => readHash(live, decided))
+
+  // once the gate decides, an address typed before then is checked again
+  const [checked, setChecked] = useState(decided)
+  if (decided && !checked) {
+    setChecked(true)
+    setHash(readHash(live, true))
+  }
 
   useEffect(() => {
-    const onChange = () => setHash(readHash(live))
+    const onChange = () => setHash(readHash(live, decided))
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
-  }, [live])
+  }, [live, decided])
 
-  return { view: viewFor(hash, live), hash }
+  return { view: viewFor(hash, live && decided), hash }
 }
