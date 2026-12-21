@@ -53,15 +53,6 @@
   outline: none;
 }
 
-.previewBanner {
-  margin: 0 0 1.8rem;
-  padding: .8rem 1rem;
-  border: 1px dashed var(--line);
-  font-size: .95rem;
-  font-weight: var(--fw-regular);
-  color: var(--mute);
-}
-
 .empty {
   padding: 3rem 0;
   text-align: center;
@@ -290,6 +281,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* "Mobile money (MoMo) supported." under Payment */
+.momo {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: var(--fw-regular);
+}
+
 .note {
   margin: .3rem 0 1rem;
   font-size: .92rem;
@@ -309,12 +307,6 @@
   font-size: .98rem;
   font-weight: var(--fw-regular);
   outline: none;
-}
-
-.previewMessage {
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--inv) 70%, transparent);
 }
 
 .legal {
