@@ -45,6 +45,8 @@ function checkLines(lines: CartLine[], byId: Map<string, StoreProduct>): CartLin
 /** A bag line with its piece and prices worked out. */
 export interface CartItem extends CartLine {
   product: StoreProduct
+  /** how many of this size and colour Mugikari has */
+  stock: number
   lineTotal: number
   /** colour of the little swatch in the bag ("" = default stone) */
   swatch: string
@@ -124,7 +126,8 @@ export function useCart(products: readonly StoreProduct[], ready: boolean) {
         const product = byId.get(line.productId)
         if (!product) return []
         const swatch = product.colors.find((c) => c.name === line.color)?.hex ?? ''
-        return [{ ...line, product, swatch, lineTotal: product.price * line.quantity }]
+        const stock = stockOf(product, line.size, line.color)
+        return [{ ...line, product, swatch, stock, lineTotal: product.price * line.quantity }]
       }),
     [lines, byId],
   )
