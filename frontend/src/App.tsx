@@ -11,22 +11,33 @@ import { Policies } from './components/sections/Policies'
 import { Shop } from './components/sections/Shop'
 import { CartButton } from './components/ui/CartButton'
 import { CartDrawer } from './components/ui/CartDrawer'
+import { checkout } from './config/site'
 import { useCart } from './hooks/useCart'
 import { useDropGate } from './hooks/useDropGate'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useIntro } from './hooks/useIntro'
 import { useSeason } from './hooks/useSeason'
+import { useStoreData } from './hooks/useStoreData'
 
 /*
-  The app shell: reads the state (season, drop gate, page, intro, cart) and
-  places each part of the page.
+  The app shell: reads the state (season, Mugikari store, drop gate, page, intro,
+  cart) and places each part of the page.
 */
 function App() {
   const { toggle: toggleSeason } = useSeason()
-  const { live, unlock } = useDropGate()
-  const { view, hash } = useHashRoute(live)
+  const storeData = useStoreData()
+  const gate = useDropGate({
+    status: storeData.status,
+    hasData: storeData.store !== null,
+    open: storeData.storeOpen,
+  })
+  // until the gate has decided, neither the holding page nor the site shows
+  const { decided, unlock } = gate
+  const live = decided && gate.live
+  const { view, hash } = useHashRoute(live, decided)
   const { intro, play: playIntro } = useIntro()
-  const cart = useCart()
+  const cart = useCart(storeData.products, storeData.status === 'ready')
+  const shippingFee = storeData.store?.defaultShippingFee ?? checkout.shippingRwf
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
 
@@ -59,26 +70,34 @@ function App() {
   return (
     <Scene view={view} hold={hold}>
       {live && view === 'contact' && <Contact />}
-      {live && view === 'shop' && <Shop onAdd={cart.add} onOpenCart={openCart} />}
+      {live && view === 'shop' && (
+        <Shop
+          products={storeData.products}
+          status={storeData.status}
+          onRetry={storeData.retry}
+          onAdd={cart.add}
+          onOpenCart={openCart}
+        />
+      )}
       {live && view === 'film' && <Film />}
       {live && view === 'lookbook' && <Lookbook />}
       {live && view === 'checkout' && (
-        <Checkout items={cart.items} subtotal={cart.subtotal} onEditCart={openCart} />
+        <Checkout items={cart.items} subtotal={cart.subtotal} shippingFee={shippingFee} onEditCart={openCart} />
       )}
       {/* the policies are reachable before the drop too */}
-      {view === 'policies' && <Policies hash={hash} />}
+      {view === 'policies' && <Policies hash={hash} shippingFee={shippingFee} />}
 
       <Header
         sub={sub}
         showWordmark={!sub && !hold}
-        showPolicies={!(hold && view === 'home')}
+        showPolicies={decided && !(hold && view === 'home')}
         intro={intro}
         inert={passwordOpen}
         onToggleSeason={toggleSeason}
         cartButton={showCartButton && <CartButton count={cart.count} onOpen={openCart} />}
       />
 
-      {hold && (
+      {hold && decided && (
         <Holding
           hidden={view === 'policies'}
           dialogOpen={passwordOpen}
