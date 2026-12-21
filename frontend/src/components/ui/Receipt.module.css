@@ -100,12 +100,19 @@
     margin: 14mm;
   }
 
-  :global(body) * {
+  /* only when a receipt is on the page: other pages print as usual */
+  :global(html):has(.receipt),
+  :global(html):has(.receipt) :global(body) {
+    color-scheme: light !important; /* over the twilight theme: no black margins */
+    background: var(--c-paper);
+  }
+
+  :global(html):has(.receipt) :global(body) * {
     visibility: hidden;
   }
 
-  .receipt,
-  .receipt * {
+  :global(html) :global(body) .receipt,
+  :global(html) :global(body) .receipt * {
     visibility: visible;
   }
 
