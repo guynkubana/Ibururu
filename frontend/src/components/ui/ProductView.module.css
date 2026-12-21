@@ -264,6 +264,8 @@
   margin: 1rem 0 1.4rem;
   max-width: 34ch;
   line-height: 1.55;
+  /* keep the line breaks written in Mugikari */
+  white-space: pre-line;
 }
 
 .label {
@@ -303,6 +305,11 @@
   outline-offset: 3px;
 }
 
+/* a colour with nothing left in any size: faded, still choosable */
+.swatch[data-gone] {
+  opacity: .35;
+}
+
 .swatchName {
   font-size: 1rem;
   color: var(--mute);
@@ -331,6 +338,23 @@
   background: var(--fg);
   color: var(--inv);
   border-color: var(--fg);
+}
+
+/* a size gone in the chosen colour: faded and crossed out, can't be chosen */
+.size[aria-disabled="true"] {
+  opacity: .35;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.size[aria-disabled="true"]:hover {
+  border-color: var(--line);
+}
+
+/* gallery pieces: shown, not sold */
+.viewOnly {
+  font-size: 1.15rem;
+  color: var(--mute);
 }
 
 .message {

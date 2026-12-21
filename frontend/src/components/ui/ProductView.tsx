@@ -10,7 +10,9 @@ import {
   type TouchEvent,
 } from 'react'
 import { flushSync } from 'react-dom'
-import type { Product } from '../../types/product'
+import { colorAvailable, stockOf } from '../../api/mappers'
+import type { AddResult } from '../../hooks/useCart'
+import type { StoreProduct } from '../../types/api'
 import { formatRwf } from '../../utils/format'
 import { Button } from './Button'
 import { SunFrame } from './Horizon'
@@ -29,6 +31,11 @@ const TEXT = {
   chooseSize: 'choose a size',
   soldOut: 'sold out',
   added: 'added to your cart',
+  viewOnly: 'view only',
+  /** read out for a crossed-out size or a faded colour */
+  gone: (name: string) => `${name}, sold out`,
+  limit: 'That’s all we have in that size.',
+  limitOneSize: 'That’s all we have.',
 }
 
 /** how long the picture takes to fly between the card and the view (matches the CSS transition) */
@@ -53,7 +60,7 @@ interface Slide {
 }
 
 /** The photos of a piece, or three sample frames of its sun when it has none. */
-function slidesOf(product: Product): Slide[] {
+function slidesOf(product: StoreProduct): Slide[] {
   if (product.images?.length) return product.images.map((src) => ({ src, sunk: product.sunk }))
   const k = product.sunk
   const other = Math.max(0, Math.min(MAX_SUNK, k >= SAMPLE_PIVOT ? k - SAMPLE_STEP : k + SAMPLE_STEP))
@@ -81,18 +88,18 @@ function place(element: HTMLElement, box: Box) {
 
 export interface ProductViewHandle {
   /** open a piece; `picture` is the card picture the zoom starts from */
-  open: (product: Product, picture: HTMLElement) => void
+  open: (product: StoreProduct, picture: HTMLElement) => void
 }
 
 interface ProductViewProps {
   ref?: Ref<ProductViewHandle>
-  onAdd: (productId: string, size: string, color: string) => void
+  onAdd: (product: StoreProduct, size: string, color: string) => AddResult
   onOpenCart: () => void
 }
 
 /** The piece view: the picture grows out of its card, then the details and options fade in. */
 export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
-  const [product, setProduct] = useState<Product | null>(null)
+  const [product, setProduct] = useState<StoreProduct | null>(null)
   const [on, setOn] = useState(false)
   const [slide, setSlide] = useState(0)
   const [size, setSize] = useState('')
@@ -119,7 +126,7 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
   }, [])
 
   /** a copy of a picture that flies between two places above everything */
-  const makeFlight = (from: HTMLElement, frameClass: string, product: Product) => {
+  const makeFlight = (from: HTMLElement, frameClass: string, product: StoreProduct) => {
     const flight = document.createElement('div')
     flight.className = `${frameClass} ${styles.flight}`
     flight.innerHTML = from.innerHTML
@@ -129,7 +136,7 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
   }
 
   const open = useCallback(
-    (next: Product, picture: HTMLElement) => {
+    (next: StoreProduct, picture: HTMLElement) => {
       if (busy.current || product) return
       busy.current = true
       sourceRef.current = picture
@@ -137,7 +144,8 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
       setProduct(next)
       setSlide(0)
       setSize('')
-      setColor(next.colors[0]?.name ?? '')
+      // start on the first colour that still has something left
+      setColor((next.colors.find((c) => colorAvailable(next, c.name)) ?? next.colors[0])?.name ?? '')
       setMessage('')
       setPictureHidden(true)
       setPictureSun(SUN_RESTING)
@@ -246,12 +254,34 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
   }
 
   const needsSize = !!product && product.sizes.length > 0 && !size
-  const addDisabled = !product || !!product.soldOut || needsSize
-  const addLabel = product?.soldOut ? TEXT.soldOut : needsSize ? TEXT.chooseSize : TEXT.add
+  // the chosen size in the chosen colour (or the piece itself when it has no options) is gone
+  const choiceGone = !!product && !needsSize && stockOf(product, size, color) <= 0
+  const addDisabled = !product || !!product.soldOut || needsSize || choiceGone
+  const addLabel = product?.soldOut || choiceGone ? TEXT.soldOut : needsSize ? TEXT.chooseSize : TEXT.add
+
+  /** a size that is gone in the chosen colour */
+  const sizeGone = (s: string) => !!product && stockOf(product, s, color) <= 0
+
+  const chooseColor = (name: string) => {
+    setColor(name)
+    setMessage('')
+    // a chosen size that this colour doesn't have any more is let go
+    if (product && size && stockOf(product, size, name) <= 0) setSize('')
+  }
+
+  const chooseSize = (s: string) => {
+    if (sizeGone(s)) return
+    setSize(s)
+    setMessage('')
+  }
 
   const add = () => {
     if (addDisabled || busy.current || !product) return
-    onAdd(product.id, size, color)
+    const result = onAdd(product, size, color)
+    if (result !== 'added') {
+      setMessage(result === 'limit' ? (size ? TEXT.limit : TEXT.limitOneSize) : TEXT.soldOut)
+      return
+    }
     setMessage(TEXT.added)
     close()
     later(onOpenCart, OPEN_CART_DELAY_MS)
@@ -346,10 +376,10 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
 
           <div className={styles.info}>
             <h2 className={styles.name}>{product.name}</h2>
-            <div className={styles.price}>{formatRwf(product.price)}</div>
+            {product.forSale && <div className={styles.price}>{formatRwf(product.price)}</div>}
             <p className={styles.description}>{product.description}</p>
 
-            {product.colors.length > 0 && (
+            {product.forSale && product.colors.length > 0 && (
               <div>
                 <div className={styles.label}>{TEXT.color}</div>
                 <div className={styles.choices}>
@@ -359,9 +389,10 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
                       type="button"
                       className={styles.swatch}
                       style={{ '--c': c.hex } as CSSProperties}
-                      aria-label={c.name}
+                      aria-label={colorAvailable(product, c.name) ? c.name : TEXT.gone(c.name)}
                       aria-pressed={c.name === color}
-                      onClick={() => setColor(c.name)}
+                      data-gone={colorAvailable(product, c.name) ? undefined : ''}
+                      onClick={() => chooseColor(c.name)}
                     />
                   ))}
                   <span className={styles.swatchName}>{color}</span>
@@ -369,7 +400,7 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
               </div>
             )}
 
-            {product.sizes.length > 0 && (
+            {product.forSale && product.sizes.length > 0 && (
               <div>
                 <div className={styles.label}>{TEXT.size}</div>
                 <div className={styles.choices}>
@@ -379,7 +410,9 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
                       type="button"
                       className={styles.size}
                       aria-pressed={s === size}
-                      onClick={() => setSize(s)}
+                      aria-disabled={sizeGone(s) ? 'true' : undefined}
+                      aria-label={sizeGone(s) ? TEXT.gone(s) : undefined}
+                      onClick={() => chooseSize(s)}
                     >
                       {s}
                     </button>
@@ -388,9 +421,13 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
               </div>
             )}
 
-            <Button aria-disabled={addDisabled ? 'true' : 'false'} onClick={add}>
-              <span>{addLabel}</span>
-            </Button>
+            {product.forSale ? (
+              <Button aria-disabled={addDisabled ? 'true' : 'false'} onClick={add}>
+                <span>{addLabel}</span>
+              </Button>
+            ) : (
+              <div className={`${styles.viewOnly} voice`}>{TEXT.viewOnly}</div>
+            )}
             <div className={styles.message} role="status">
               {message}
             </div>
