@@ -4,7 +4,7 @@ import { Horizon, Layers } from '../ui/Horizon'
 import styles from './Scene.module.css'
 
 /** Pages that sit on the plain sky backdrop instead of the big horizon. */
-const BACKDROP_VIEWS: readonly View[] = ['shop', 'film', 'lookbook', 'checkout', 'policies']
+const BACKDROP_VIEWS: readonly View[] = ['shop', 'film', 'lookbook', 'checkout', 'order', 'policies']
 
 interface SceneProps {
   view: View

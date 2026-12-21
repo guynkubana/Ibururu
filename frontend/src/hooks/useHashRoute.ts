@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { HOME_HREF, POLICIES_HREF, policyLinks } from '../data/navigation'
 
-export type View = 'home' | 'contact' | 'shop' | 'film' | 'lookbook' | 'checkout' | 'policies'
+export type View = 'home' | 'contact' | 'shop' | 'film' | 'lookbook' | 'checkout' | 'order' | 'policies'
 
 /** The pages of the live site and the address (hash) that opens each one. */
 export const PAGE_HREFS = {
@@ -10,6 +10,8 @@ export const PAGE_HREFS = {
   film: '#film',
   lookbook: '#lookbook',
   checkout: '#checkout',
+  /** the latest order: how to pay, then the receipt */
+  order: '#order',
 } as const satisfies Partial<Record<View, string>>
 
 const VIEW_BY_HASH = new Map<string, View>(
