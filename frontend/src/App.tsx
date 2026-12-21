@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Header } from './components/layout/Header'
 import { Menu } from './components/layout/Menu'
 import { Scene } from './components/layout/Scene'
@@ -38,6 +38,12 @@ function App() {
   const { intro, play: playIntro } = useIntro()
   const cart = useCart(storeData.products, storeData.status === 'ready')
   const shippingFee = storeData.store?.defaultShippingFee ?? checkout.shippingRwf
+
+  // opening the shop or checkout fetches fresh stock and delivery fee (if over a minute old)
+  const { refresh } = storeData
+  useEffect(() => {
+    if (view === 'shop' || view === 'checkout') refresh()
+  }, [view, refresh])
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
 
