@@ -24,8 +24,6 @@ so it never reaches GitHub.
 | --- | --- |
 | `VITE_DROP_LIVE` | `false` = holding page for everyone, `true` = the full site |
 | `VITE_DROP_PASSWORD_HASH` | fingerprint of the password typed on the holding page to preview the live site (see below) |
-| `VITE_PAYMENT_READY` | `true` once the payment server is running |
-| `VITE_PAYMENT_ENDPOINT` | the payment server's address |
 
 **Every `VITE_` value ends up in the public website code.** It keeps values out of
 GitHub, not away from visitors. The drop password is a light gate only; for real
@@ -57,7 +55,6 @@ so opening the dev server from a phone by its network address won't unlock.
 | Policy details (days, email, phone, legal name, draft mode) | `src/data/policies.ts` |
 | Policy wording | `src/components/sections/Policies.tsx` |
 | Menu links | `src/data/navigation.ts` |
-| Payment methods | `src/data/payMethods.ts` |
 | Shipping fee, clock, storage keys | `src/config/site.ts` |
 | Colours, fonts, sizes, timings | `src/styles/global.css` (the tokens at the top) |
 

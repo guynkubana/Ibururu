@@ -10,13 +10,6 @@ export interface CartLine {
   quantity: number
 }
 
-/** A way to pay at checkout. */
-export interface PayMethod {
-  id: string
-  title: string
-  note: string
-}
-
 /** A province and its districts, for the delivery address. */
 export interface Province {
   name: string
