@@ -10,6 +10,8 @@ export interface CheckoutFields {
   sector: string
   address: string
   notes: string
+  /** optional: the MoMo number paying, when it isn't the phone above */
+  payerPhone: string
 }
 
 export type FieldName = keyof CheckoutFields
@@ -22,9 +24,9 @@ export interface CheckoutForm extends CheckoutFields {
 export const COUNTRY_CODE = '+250'
 
 /** Fields checked on submit, in the order they appear (the first wrong one gets focus). */
-const CHECKED_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address']
+const CHECKED_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address', 'payerPhone']
 
-const TEXT_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address', 'notes']
+const TEXT_FIELDS: readonly FieldName[] = [...CHECKED_FIELDS, 'notes']
 
 const EMPTY: CheckoutForm = {
   name: '',
@@ -34,6 +36,7 @@ const EMPTY: CheckoutForm = {
   sector: '',
   address: '',
   notes: '',
+  payerPhone: '',
   marketing: false,
 }
 
@@ -77,6 +80,8 @@ function errorFor(field: FieldName, form: CheckoutForm): string {
       return value.trim() ? '' : MESSAGES.sector
     case 'address':
       return value.trim().length >= MIN_ADDRESS ? '' : MESSAGES.address
+    case 'payerPhone':
+      return !value.trim() || normalizePhone(value) ? '' : MESSAGES.phone
     default:
       return ''
   }
