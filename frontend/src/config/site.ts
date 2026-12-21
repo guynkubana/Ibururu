@@ -17,7 +17,10 @@ const text = (value: string | undefined, fallback: string) => value ?? fallback
 
 /** The drop: holding page until the collection is live. */
 export const drop = {
-  /** false = holding page for everyone; true = the full site. */
+  /**
+   * Coming Soon Mode in Mugikari opens and closes the site. This is only used when
+   * Mugikari can't be reached: false = holding page, true = the full site.
+   */
   live: flag(env.VITE_DROP_LIVE, false),
   /**
    * Fingerprint of the password typed on the holding page (shows the live site for
@@ -35,11 +38,6 @@ export const drop = {
 export const mugikari = {
   apiBase: text(env.VITE_MUGIKARI_API, 'https://api.mugikari.xyz/api/public'),
   storeName: text(env.VITE_MUGIKARI_STORE, 'Ibururu'),
-  /**
-   * id of the hidden "store key" product: while it is listed (status gallery or active)
-   * the site is open for everyone; while it is a draft, the holding page shows.
-   */
-  storeKeyProductId: text(env.VITE_STORE_KEY_PRODUCT_ID, ''),
   /** give up on a request after this long */
   timeoutMs: 15000,
   /** opening the shop or checkout reloads the stock and delivery fee if they are older than this */

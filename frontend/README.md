@@ -22,7 +22,7 @@ so it never reaches GitHub.
 
 | Setting | What it does |
 | --- | --- |
-| `VITE_DROP_LIVE` | `false` = holding page for everyone, `true` = the full site |
+| `VITE_DROP_LIVE` | only used when Mugikari can't be reached: `false` = holding page, `true` = the full site. Normally **Settings → Coming Soon Mode** in Mugikari opens and closes the site |
 | `VITE_DROP_PASSWORD_HASH` | fingerprint of the password typed on the holding page to preview the live site (see below) |
 
 **Every `VITE_` value ends up in the public website code.** It keeps values out of
