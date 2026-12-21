@@ -1,6 +1,8 @@
 /** One line in the bag: a piece in one colour and size, with a quantity. */
 export interface CartLine {
   productId: string
+  /** the Mugikari combination (e.g. "Black / M"); null when the piece has no options */
+  variantId: string | null
   /** "" when the piece has no sizes. */
   size: string
   /** Colour name, "" when the piece has no colours. */

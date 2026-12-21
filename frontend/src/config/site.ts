@@ -74,7 +74,8 @@ export const clock = {
 /** Keys used to remember things in the visitor's browser. Changing one forgets what was saved. */
 export const storageKeys = {
   unlocked: 'ibururu_unlocked',
-  bag: 'ibururu-bag',
+  /** "-v2": bags saved before the Mugikari shop are left behind */
+  bag: 'ibururu-bag-v2',
   checkoutForm: 'ibururu-checkout',
   orderDraft: 'ibururu-order-draft',
 }
