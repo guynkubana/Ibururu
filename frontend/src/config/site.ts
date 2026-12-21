@@ -83,6 +83,11 @@ export const storageKeys = {
 export const timing = {
   /** how long the intro animation plays, in ms. */
   introMs: 3000,
+  /**
+   * longest wait for Mugikari before choosing between the holding page and the
+   * full site (kept under introMs so the intro still plays in full).
+   */
+  gateWaitMs: 1200,
 }
 
 /** Screen widths used by code; the CSS media queries use the same numbers. */

@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react'
-import { drop, storageKeys } from '../config/site'
+import { useCallback, useEffect, useState } from 'react'
+import { drop, mugikari, storageKeys, timing } from '../config/site'
 import { checkPassword } from '../utils/passwordHash'
+import type { StoreStatus } from './useStoreData'
 
 function readUnlocked(): boolean {
   try {
@@ -10,12 +11,33 @@ function readUnlocked(): boolean {
   }
 }
 
+interface StoreState {
+  status: StoreStatus
+  /** Mugikari has answered at least once */
+  hasData: boolean
+  /** the store key product is listed */
+  open: boolean
+}
+
 /**
- * The drop gate: the full site shows when the drop is live, or when this
- * browser session typed the right password on the holding page.
+ * The drop gate. The full site shows when the owner has opened the store in
+ * Mugikari (the store key product is listed), or when this browser session typed
+ * the right password on the holding page.
+ *
+ * Without a store key id, or when Mugikari can't be reached, VITE_DROP_LIVE decides.
+ * `decided` stays false for a moment while Mugikari answers, so neither the
+ * holding page nor the site flashes up by mistake.
  */
-export function useDropGate() {
+export function useDropGate(store: StoreState) {
   const [unlocked, setUnlocked] = useState(readUnlocked)
+  const [waited, setWaited] = useState(false)
+  const usesKey = mugikari.storeKeyProductId !== ''
+
+  useEffect(() => {
+    if (!usesKey) return
+    const id = window.setTimeout(() => setWaited(true), timing.gateWaitMs)
+    return () => window.clearTimeout(id)
+  }, [usesKey])
 
   /** Resolves true when the password is right (and opens the site). */
   const unlock = useCallback(async (password: string) => {
@@ -29,5 +51,8 @@ export function useDropGate() {
     return true
   }, [])
 
-  return { live: drop.live || unlocked, unlock }
+  const open = usesKey && store.hasData ? store.open : drop.live
+  const decided = !usesKey || unlocked || store.hasData || store.status === 'error' || waited
+
+  return { live: open || unlocked, decided, unlock }
 }
