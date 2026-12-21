@@ -7,6 +7,7 @@ import { Contact } from './components/sections/Contact'
 import { Film } from './components/sections/Film'
 import { Holding } from './components/sections/Holding'
 import { Lookbook } from './components/sections/Lookbook'
+import { Order } from './components/sections/Order'
 import { Policies } from './components/sections/Policies'
 import { Shop } from './components/sections/Shop'
 import { CartButton } from './components/ui/CartButton'
@@ -14,10 +15,12 @@ import { CartDrawer } from './components/ui/CartDrawer'
 import { checkout } from './config/site'
 import { useCart } from './hooks/useCart'
 import { useDropGate } from './hooks/useDropGate'
-import { useHashRoute } from './hooks/useHashRoute'
+import { PAGE_HREFS, useHashRoute } from './hooks/useHashRoute'
 import { useIntro } from './hooks/useIntro'
+import { useLastOrder } from './hooks/useLastOrder'
 import { useSeason } from './hooks/useSeason'
 import { useStoreData } from './hooks/useStoreData'
+import type { PlacedOrder } from './types/order'
 
 /*
   The app shell: reads the state (season, Mugikari store, drop gate, page, intro,
@@ -37,10 +40,11 @@ function App() {
   const { view, hash } = useHashRoute(live, decided)
   const { intro, play: playIntro } = useIntro()
   const cart = useCart(storeData.products, storeData.status === 'ready')
+  const { order, save: saveOrder, markPaid } = useLastOrder()
   const shippingFee = storeData.store?.defaultShippingFee ?? checkout.shippingRwf
 
   // opening the shop or checkout fetches fresh stock and delivery fee (if over a minute old)
-  const { refresh } = storeData
+  const { refresh, expire } = storeData
   useEffect(() => {
     if (view === 'shop' || view === 'checkout') refresh()
   }, [view, refresh])
@@ -73,6 +77,18 @@ function App() {
   const openCart = useCallback(() => setCartOpen(true), [])
   const closeCart = useCallback(() => setCartOpen(false), [])
 
+  // an order went through: keep it, empty the bag and show how to pay
+  const { clear: clearCart } = cart
+  const orderPlaced = useCallback(
+    (placed: PlacedOrder) => {
+      saveOrder(placed)
+      clearCart()
+      expire()
+      window.location.assign(PAGE_HREFS.order)
+    },
+    [saveOrder, clearCart, expire],
+  )
+
   return (
     <Scene view={view} hold={hold}>
       {live && view === 'contact' && <Contact />}
@@ -88,8 +104,17 @@ function App() {
       {live && view === 'film' && <Film />}
       {live && view === 'lookbook' && <Lookbook />}
       {live && view === 'checkout' && (
-        <Checkout items={cart.items} subtotal={cart.subtotal} shippingFee={shippingFee} onEditCart={openCart} />
+        <Checkout
+          items={cart.items}
+          subtotal={cart.subtotal}
+          shippingFee={shippingFee}
+          paymentInstructions={storeData.store?.paymentInstructions ?? null}
+          onEditCart={openCart}
+          onOrderPlaced={orderPlaced}
+          onStockChanged={expire}
+        />
       )}
+      {live && view === 'order' && <Order order={order} onPaymentDone={markPaid} />}
       {/* the policies are reachable before the drop too */}
       {view === 'policies' && <Policies hash={hash} shippingFee={shippingFee} />}
 
