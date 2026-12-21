@@ -7,6 +7,7 @@ import {
   addressForOrder,
   attemptFor,
   buildOrderBody,
+  notesForOrder,
   phoneForOrder,
   pieceName,
   toPlacedOrder,
@@ -53,6 +54,7 @@ const form: CheckoutForm = {
   sector: ' Kimihurura ',
   address: 'KG 7 Ave ',
   notes: ' ',
+  payerPhone: '',
   marketing: true,
 }
 
@@ -65,6 +67,19 @@ describe('the order sent to Mugikari', () => {
 
   it('joins street, sector and district', () => {
     expect(addressForOrder(form)).toBe('KG 7 Ave, Kimihurura, Gasabo')
+  })
+
+  it('puts a different MoMo number before the notes', () => {
+    const paying = { ...form, payerPhone: '079 111 2222' }
+    expect(notesForOrder(paying)).toBe('Paying from MoMo 0791112222.')
+    expect(notesForOrder({ ...paying, notes: ' Leave at the gate ' })).toBe(
+      'Paying from MoMo 0791112222. Leave at the gate',
+    )
+  })
+
+  it('adds nothing when the MoMo number is empty or the same phone', () => {
+    expect(notesForOrder(form)).toBe('')
+    expect(notesForOrder({ ...form, payerPhone: '0780000000' })).toBe('')
   })
 
   it('sends trimmed details, each combination, and no empty notes', () => {

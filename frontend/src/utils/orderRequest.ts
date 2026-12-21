@@ -27,11 +27,21 @@ export function addressForOrder(form: Pick<CheckoutForm, 'address' | 'sector' | 
     .join(ADDRESS_SEPARATOR)
 }
 
+/**
+ * The notes the owner sees with the order. Mugikari has no field for a different
+ * MoMo number, so it goes first, before the buyer's own notes.
+ */
+export function notesForOrder(form: Pick<CheckoutForm, 'notes' | 'phone' | 'payerPhone'>): string {
+  const payer = phoneForOrder(form.payerPhone)
+  const paying = payer && payer !== phoneForOrder(form.phone) ? `Paying from MoMo ${payer}.` : ''
+  return [paying, form.notes.trim()].filter(Boolean).join(' ')
+}
+
 export type OrderBody = Omit<ApiOrderRequest, 'idempotencyKey'>
 
 /** What gets sent, minus the key. */
 export function buildOrderBody(form: CheckoutForm, items: readonly CartItem[]): OrderBody {
-  const notes = form.notes.trim()
+  const notes = notesForOrder(form)
   return {
     customer: {
       name: form.name.trim(),
