@@ -77,7 +77,10 @@ export const storageKeys = {
   /** "-v2": bags saved before the Mugikari shop are left behind */
   bag: 'ibururu-bag-v2',
   checkoutForm: 'ibururu-checkout',
-  orderDraft: 'ibururu-order-draft',
+  /** this tab's checkout attempt (its order key), so a retry never makes a second order */
+  orderAttempt: 'ibururu-order-attempt',
+  /** the latest order placed in this browser, for the confirmation and receipt */
+  lastOrder: 'ibururu-last-order',
 }
 
 /** Timings that code needs (CSS timings are in styles/global.css). */
