@@ -24,7 +24,7 @@ export function Polaroid({ placed, onOpen }: PolaroidProps) {
       className={taped ? `${styles.polaroid} ${styles.taped}` : styles.polaroid}
       data-r={rotation}
       style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, '--r': `${rotation}deg` } as CSSProperties}
-      aria-label="Open photo"
+      aria-label={`Open photo: ${photo.name}`}
       onClick={open}
     >
       <SunFrame className={styles.photo} style={{ '--k0': `${photo.sunk}%` } as CSSProperties}>
