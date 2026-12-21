@@ -1,14 +1,9 @@
-import type { LookbookPhoto, PolaroidSpot } from '../types/media'
+import type { PolaroidSpot } from '../types/media'
 
 /*
-  THE LOOKBOOK: a ring-bound album, three polaroids to a page.
-  Add or remove photos freely. Put images in public/lookbook/ and set src to '/lookbook/name.jpg'.
-  src '' = placeholder sun, `sunk` = how far that placeholder sun has sunk.
+  THE LOOKBOOK: a ring-bound album, up to three polaroids to a page.
+  The photos are the products in Mugikari (for sale and gallery), one each.
 */
-export const photos: readonly LookbookPhoto[] = [
-  30, 70, 10, 100, 45, 0, 85, 20, 60, 120, 35, 5, 75, 55, 110, 15, 90, 40,
-].map((sunk) => ({ src: '', sunk }))
-
 export const PHOTOS_PER_PAGE = 3
 
 /** Polaroid width as a % of the page width (all polaroids are the same size). */
@@ -22,10 +17,22 @@ export const SAFE_AREA = {
   spine: 0.16,
 }
 
-/** Page layouts, used in turn: where each of the three polaroids sits, and its tilt. */
-export const PAGE_LAYOUTS: readonly (readonly PolaroidSpot[])[] = [
-  [{ u: 0, v: 0, r: -5 }, { u: 1, v: 0.5, r: 4 }, { u: 0.1, v: 1, r: -3 }],
-  [{ u: 1, v: 0, r: 5 }, { u: 0.1, v: 0.5, r: -6 }, { u: 0.9, v: 1, r: 3 }],
-  [{ u: 0.05, v: 0.05, r: -7 }, { u: 0.95, v: 0.3, r: 4 }, { u: 0.55, v: 1, r: -2 }],
-  [{ u: 0.6, v: 0, r: 3 }, { u: 0, v: 0.62, r: -5 }, { u: 1, v: 0.8, r: 7 }],
-]
+/**
+ * Page layouts by number of polaroids (1, 2 or 3), used in turn: where each
+ * polaroid sits, and its tilt. Left-hand pages are mirrored.
+ */
+export const PAGE_LAYOUTS: Readonly<Record<number, readonly (readonly PolaroidSpot[])[]>> = {
+  1: [[{ u: 0.5, v: 0.5, r: 4 }], [{ u: 0.5, v: 0.5, r: 3 }]],
+  2: [
+    [{ u: 0.9, v: 0.1, r: 5 }, { u: 0.1, v: 0.9, r: -4 }],
+    [{ u: 0.1, v: 0.12, r: -5 }, { u: 0.9, v: 0.88, r: 4 }],
+    [{ u: 0.05, v: 0.15, r: -4 }, { u: 0.95, v: 0.85, r: 6 }],
+    [{ u: 0.95, v: 0.08, r: 3 }, { u: 0.05, v: 0.92, r: -6 }],
+  ],
+  3: [
+    [{ u: 0, v: 0, r: -5 }, { u: 1, v: 0.5, r: 4 }, { u: 0.1, v: 1, r: -3 }],
+    [{ u: 1, v: 0, r: 5 }, { u: 0.1, v: 0.5, r: -6 }, { u: 0.9, v: 1, r: 3 }],
+    [{ u: 0.05, v: 0.05, r: -7 }, { u: 0.95, v: 0.3, r: 4 }, { u: 0.55, v: 1, r: -2 }],
+    [{ u: 0.6, v: 0, r: 3 }, { u: 0, v: 0.62, r: -5 }, { u: 1, v: 0.8, r: 7 }],
+  ],
+}

@@ -8,10 +8,12 @@ export interface FilmItem {
 
 /** One photo in the lookbook album. */
 export interface LookbookPhoto {
-  /** Image path in /public. "" = placeholder. */
+  /** Image address. "" = placeholder. */
   src: string
   /** How far the sun has sunk on the placeholder: 0 = fully up. */
   sunk: number
+  /** the piece in the photo, for screen readers */
+  name: string
 }
 
 /** Where a polaroid sits on an album page. */
