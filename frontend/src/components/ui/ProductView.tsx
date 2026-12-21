@@ -41,7 +41,7 @@ const TEXT = {
 /** how long the picture takes to fly between the card and the view (matches the CSS transition) */
 const FLIGHT_MS = 820
 /** after "add to cart": the view stays this long so "added to your cart" can be read */
-const ADDED_READ_MS = 1400
+const ADDED_READ_MS = 930
 /** then the picture flies back, and the cart opens after this */
 const OPEN_CART_DELAY_MS = 950
 /** a sideways swipe longer than this changes the picture */
