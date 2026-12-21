@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type SubmitEvent, type MouseEvent } from 'react'
+import { maxLengths } from '../../config/site'
 import styles from './PasswordDialog.module.css'
 
 const TEXT = {
@@ -86,6 +87,7 @@ export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
               type={visible ? 'text' : 'password'}
               placeholder={TEXT.placeholder}
               autoComplete="current-password"
+              maxLength={maxLengths.password}
               value={value}
               onChange={(event) => setValue(event.target.value)}
             />

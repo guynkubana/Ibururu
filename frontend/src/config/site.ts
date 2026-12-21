@@ -52,6 +52,21 @@ export const checkout = {
   payWithinHours: 24,
 }
 
+/**
+ * The most characters each typed field takes: long enough for real details, short
+ * enough that nobody can paste pages of text into an order or a message.
+ */
+export const maxLengths = {
+  name: 80,
+  email: 254,
+  phone: 20,
+  sector: 60,
+  address: 160,
+  notes: 500,
+  message: 2000,
+  password: 128,
+}
+
 /** Money formatting: "25,000 rwf". */
 export const currency = {
   locale: 'en-US',

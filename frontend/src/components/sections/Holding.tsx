@@ -1,6 +1,6 @@
 import { useRef, useState, type SubmitEvent } from 'react'
 import { ApiError, subscribe } from '../../api/client'
-import { drop } from '../../config/site'
+import { drop, maxLengths } from '../../config/site'
 import { contactLinks, POLICIES_HREF } from '../../data/navigation'
 import { policy } from '../../data/policies'
 import { PasswordDialog } from '../ui/PasswordDialog'
@@ -97,6 +97,7 @@ export function Holding({
                   type="email"
                   placeholder={TEXT.emailPlaceholder}
                   autoComplete="email"
+                  maxLength={maxLengths.email}
                 />
                 <button className={styles.join} type="submit" disabled={busy}>
                   {TEXT.join}

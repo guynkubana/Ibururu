@@ -3,6 +3,7 @@ import { createOrder, subscribe } from '../../api/client'
 import { isPieceError, orderErrorText } from '../../api/messages'
 import { provinces } from '../../data/districts'
 import { policyLinks } from '../../data/navigation'
+import { maxLengths } from '../../config/site'
 import type { CartItem } from '../../hooks/useCart'
 import { COUNTRY_CODE, useCheckoutForm, type FieldName } from '../../hooks/useCheckoutForm'
 import { PAGE_HREFS } from '../../hooks/useHashRoute'
@@ -50,6 +51,16 @@ const TEXT = {
   checkFields: 'Please check the highlighted fields.',
 }
 
+/** the most characters each field takes (the district is a list) */
+const MAX_LENGTH: Partial<Record<FieldName, number>> = {
+  name: maxLengths.name,
+  email: maxLengths.email,
+  phone: maxLengths.phone,
+  payerPhone: maxLengths.phone,
+  sector: maxLengths.sector,
+  address: maxLengths.address,
+}
+
 const idOf = (field: FieldName) => `checkout-${field}`
 const errorIdOf = (field: FieldName) => `checkout-${field}-error`
 
@@ -90,6 +101,7 @@ export function Checkout({
   const field = (name: FieldName) => ({
     id: idOf(name),
     value: form[name],
+    maxLength: MAX_LENGTH[name],
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setField(name, event.target.value),
     onBlur: () => blurField(name),
@@ -235,6 +247,7 @@ export function Checkout({
                   <textarea
                     name="notes"
                     rows={2}
+                    maxLength={maxLengths.notes}
                     id={idOf('notes')}
                     value={form.notes}
                     onChange={(event) => setField('notes', event.target.value)}

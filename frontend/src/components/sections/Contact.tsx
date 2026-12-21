@@ -1,4 +1,5 @@
 import { useRef, useState, type MouseEvent } from 'react'
+import { maxLengths } from '../../config/site'
 import { contactLinks, policyLinks } from '../../data/navigation'
 import { ButtonLink } from '../ui/Button'
 import { Layers } from '../ui/Horizon'
@@ -92,6 +93,7 @@ export function Contact() {
             placeholder={TEXT.name}
             aria-label={TEXT.nameLabel}
             autoComplete="name"
+            maxLength={maxLengths.name}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
@@ -100,6 +102,7 @@ export function Contact() {
             placeholder={TEXT.email}
             aria-label={TEXT.emailLabel}
             autoComplete="email"
+            maxLength={maxLengths.email}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
@@ -108,6 +111,7 @@ export function Contact() {
             rows={3}
             placeholder={TEXT.message}
             aria-label={TEXT.messageLabel}
+            maxLength={maxLengths.message}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
           />
