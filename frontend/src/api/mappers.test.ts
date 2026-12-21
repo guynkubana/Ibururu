@@ -13,8 +13,6 @@ import {
   variantIdOf,
 } from './mappers'
 
-const KEY_ID = 'key-product'
-
 /** Shaped like the real "test tee" from Mugikari. */
 function tee(overrides: Partial<ApiProduct> = {}): ApiProduct {
   return {
@@ -49,7 +47,6 @@ function tee(overrides: Partial<ApiProduct> = {}): ApiProduct {
 const gallery = (): ApiProduct =>
   tee({ id: 'gallery', name: 'gallery', status: 'gallery', price: 0, inventoryCount: 0, variants: [], description: null })
 
-const storeKey = (): ApiProduct => tee({ id: KEY_ID, name: 'store key', status: 'gallery', variants: [] })
 
 describe('sizes and colours in variant names', () => {
   it('finds the size whatever order the options were added in', () => {
@@ -183,19 +180,21 @@ describe('gallery products', () => {
   })
 })
 
-describe('the store key product', () => {
-  it('is never shown in the shop', () => {
-    const shop = toStoreProducts([tee(), storeKey(), gallery()], KEY_ID)
-    expect(shop.map((p) => p.id)).toEqual(['tee', 'gallery'])
+describe('the shop list', () => {
+  it('has the active and gallery products, in order', () => {
+    expect(toStoreProducts([tee(), gallery()]).map((p) => p.id)).toEqual(['tee', 'gallery'])
+  })
+})
+
+describe('Coming Soon Mode', () => {
+  it('opens the site when it is off and closes it when it is on', () => {
+    expect(isStoreOpen({ comingSoon: false })).toBe(true)
+    expect(isStoreOpen({ comingSoon: true })).toBe(false)
   })
 
-  it('opens the store while it is listed', () => {
-    expect(isStoreOpen([tee(), storeKey()], KEY_ID)).toBe(true)
-    expect(isStoreOpen([tee()], KEY_ID)).toBe(false)
-  })
-
-  it('keeps the store closed when no key is set', () => {
-    expect(isStoreOpen([tee(), storeKey()], '')).toBe(false)
+  it('keeps the site closed when the switch is missing', () => {
+    expect(isStoreOpen(null)).toBe(false)
+    expect(isStoreOpen({} as { comingSoon: boolean })).toBe(false)
   })
 })
 

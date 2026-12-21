@@ -1,6 +1,6 @@
 import { colorSwatches, defaultLooks, FALLBACK_SWATCH, productLooks, sizeOrder } from '../data/productLooks'
 import type { ProductColor } from '../types/product'
-import type { ApiProduct, StoreProduct, StoreVariant } from '../types/api'
+import type { ApiProduct, ApiStore, StoreProduct, StoreVariant } from '../types/api'
 
 /*
   Turning Mugikari data into what the shop shows.
@@ -76,14 +76,14 @@ export function toStoreProduct(api: ApiProduct, index: number): StoreProduct {
   }
 }
 
-/** The shop's products: everything Mugikari lists except the store key product. */
-export function toStoreProducts(list: readonly ApiProduct[], storeKeyProductId: string): StoreProduct[] {
-  return list.filter((p) => p.id !== storeKeyProductId).map(toStoreProduct)
+/** The shop's products: everything Mugikari lists. */
+export function toStoreProducts(list: readonly ApiProduct[]): StoreProduct[] {
+  return list.map(toStoreProduct)
 }
 
-/** True when the store key product is listed, i.e. the owner has opened the site. */
-export function isStoreOpen(list: readonly ApiProduct[], storeKeyProductId: string): boolean {
-  return storeKeyProductId !== '' && list.some((p) => p.id === storeKeyProductId)
+/** True only when Mugikari clearly says Coming Soon Mode is off; anything else keeps the site closed. */
+export function isStoreOpen(store: Pick<ApiStore, 'comingSoon'> | null): boolean {
+  return store?.comingSoon === false
 }
 
 /** The combination for a size and colour, if the product has it. */

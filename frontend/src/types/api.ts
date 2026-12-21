@@ -51,7 +51,10 @@ export interface ApiStore {
   theme: string
   customCss: string | null
   isPremium: boolean
+  /** only about the Mugikari-hosted storefront */
   isStorefrontActive: boolean
+  /** Settings > Coming Soon Mode: true = our holding page shows, false = the site is open */
+  comingSoon: boolean
 }
 
 export interface ApiOrderItem {

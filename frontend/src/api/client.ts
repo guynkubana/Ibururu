@@ -62,7 +62,7 @@ export async function getStore(): Promise<ApiStore> {
   return (await request<{ store: ApiStore }>('/store')).store
 }
 
-/** Every active and gallery product, the store key product included. */
+/** Every active and gallery product. */
 export async function getProducts(): Promise<ApiProduct[]> {
   return (await request<{ products: ApiProduct[] }>('/products')).products
 }
