@@ -43,10 +43,10 @@ function App() {
   const { order, save: saveOrder, markPaid } = useLastOrder()
   const shippingFee = storeData.store?.defaultShippingFee ?? checkout.shippingRwf
 
-  // opening the shop or checkout fetches fresh stock and delivery fee (if over a minute old)
+  // opening the shop, lookbook or checkout fetches fresh stock and delivery fee (if over a minute old)
   const { refresh, expire } = storeData
   useEffect(() => {
-    if (view === 'shop' || view === 'checkout') refresh()
+    if (view === 'shop' || view === 'lookbook' || view === 'checkout') refresh()
   }, [view, refresh])
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
@@ -102,7 +102,9 @@ function App() {
         />
       )}
       {live && view === 'film' && <Film />}
-      {live && view === 'lookbook' && <Lookbook />}
+      {live && view === 'lookbook' && (
+        <Lookbook products={storeData.products} status={storeData.status} onRetry={storeData.retry} />
+      )}
       {live && view === 'checkout' && (
         <Checkout
           items={cart.items}
