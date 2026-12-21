@@ -44,6 +44,7 @@ const TEXT = {
   anywhere: 'Anywhere in Rwanda',
   momoSupported: 'Mobile money (MoMo) supported.',
   momoNext: 'Click checkout to continue: you’ll see how to pay on the next screen.',
+  payerPhone: 'Paying from a different MoMo number? (optional)',
   checkout: 'checkout',
   placing: 'Placing your order…',
   checkFields: 'Please check the highlighted fields.',
@@ -257,6 +258,21 @@ export function Checkout({
                 </legend>
                 <p className={styles.momo}>{TEXT.momoSupported}</p>
                 <p className={styles.note}>{TEXT.momoNext}</p>
+                <div className={styles.field}>
+                  <label htmlFor={idOf('payerPhone')}>{TEXT.payerPhone}</label>
+                  <div className={styles.prefixed}>
+                    <span className={styles.prefix}>{COUNTRY_CODE}</span>
+                    <input
+                      name="payerPhone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="off"
+                      placeholder={TEXT.phonePlaceholder}
+                      {...field('payerPhone')}
+                    />
+                  </div>
+                  {error('payerPhone')}
+                </div>
               </fieldset>
 
               <Button className={styles.pay} type="submit" aria-disabled={busy ? 'true' : 'false'}>
