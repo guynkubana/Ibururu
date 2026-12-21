@@ -14,7 +14,7 @@ export interface PlacedPolaroid {
   width: number
   /** tilt in degrees */
   rotation: number
-  /** a strip of tape across the top */
+  /** a strip of tape across the top: one photo on every page */
   taped: boolean
 }
 
@@ -62,7 +62,7 @@ export function placePolaroids(page: Extract<AlbumPage, { kind: 'photos' }>, onB
       top: round2(cy - (POLAROID_ASPECT * PAGE_ASPECT * w) / 2),
       width: w,
       rotation: onBack ? -spot.r : spot.r,
-      taped: j === 1 && page.index % 2 === 1,
+      taped: j === Math.min(1, page.photos.length - 1), // the second photo, or the only one
     }
   })
 }
