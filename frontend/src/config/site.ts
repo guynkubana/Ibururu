@@ -26,8 +26,6 @@ export const drop = {
   passwordHash: text(env.VITE_DROP_PASSWORD_HASH, ''),
   /** the line under IBURURU on the holding page. */
   note: 'Collection coming soon. Leave your email and we’ll tell you first.',
-  /** form service URL that accepts a POST with an "email" field. "" = open an email draft instead. */
-  signupEndpoint: text(env.VITE_SIGNUP_ENDPOINT, ''),
 }
 
 /**

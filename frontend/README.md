@@ -24,7 +24,6 @@ so it never reaches GitHub.
 | --- | --- |
 | `VITE_DROP_LIVE` | `false` = holding page for everyone, `true` = the full site |
 | `VITE_DROP_PASSWORD_HASH` | fingerprint of the password typed on the holding page to preview the live site (see below) |
-| `VITE_SIGNUP_ENDPOINT` | form service for the email sign-up (empty = opens an email draft) |
 | `VITE_PAYMENT_READY` | `true` once the payment server is running |
 | `VITE_PAYMENT_ENDPOINT` | the payment server's address |
 
