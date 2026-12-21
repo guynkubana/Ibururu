@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getProducts, getStore } from '../api/client'
 import { isStoreOpen, toStoreProducts } from '../api/mappers'
 import { mugikari } from '../config/site'
@@ -13,17 +13,21 @@ interface Loaded {
 }
 
 /**
- * The store settings and products from Mugikari, loaded once per visit.
+ * The store settings and products from Mugikari: loaded when the visit starts,
+ * and again (quietly) when `refresh` is called and the last load is over a minute old.
  * On failure the last good data is kept and `retry` tries again.
  */
 export function useStoreData() {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading', store: null, list: [] })
   const [attempt, setAttempt] = useState(0)
+  /** when the last load finished (ms), 0 = never */
+  const loadedAt = useRef(0)
 
   useEffect(() => {
     let cancelled = false
     Promise.all([getStore(), getProducts()])
       .then(([store, list]) => {
+        loadedAt.current = Date.now()
         if (!cancelled) setLoaded({ status: 'ready', store, list })
       })
       .catch(() => {
@@ -39,6 +43,13 @@ export function useStoreData() {
     setAttempt((n) => n + 1)
   }, [])
 
+  /** Reloads in the background (the page keeps showing what it has) if the data is over a minute old. */
+  const refresh = useCallback(() => {
+    if (loadedAt.current === 0 || Date.now() - loadedAt.current < mugikari.refreshAfterMs) return
+    loadedAt.current = Date.now()
+    setAttempt((n) => n + 1)
+  }, [])
+
   const products = useMemo(() => toStoreProducts(loaded.list, mugikari.storeKeyProductId), [loaded.list])
 
   return {
@@ -48,5 +59,6 @@ export function useStoreData() {
     /** the owner has opened the site (the store key product is listed) */
     storeOpen: isStoreOpen(loaded.list, mugikari.storeKeyProductId),
     retry,
+    refresh,
   }
 }

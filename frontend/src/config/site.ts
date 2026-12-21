@@ -44,6 +44,8 @@ export const mugikari = {
   storeKeyProductId: text(env.VITE_STORE_KEY_PRODUCT_ID, ''),
   /** give up on a request after this long */
   timeoutMs: 15000,
+  /** opening the shop or checkout reloads the stock and delivery fee if they are older than this */
+  refreshAfterMs: 60000,
 }
 
 /** Checkout and payment (Xentripay, through your own server). */
