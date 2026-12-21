@@ -23,6 +23,13 @@
   }
 }
 
+/* "the shop couldn't load" / "new pieces soon": like the empty bag on the checkout page */
+.notice {
+  padding: 3rem 0;
+  text-align: center;
+  font-weight: var(--fw-regular);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
