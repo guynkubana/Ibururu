@@ -1,23 +1,25 @@
 import { useRef, type CSSProperties, type KeyboardEvent } from 'react'
-import type { Product } from '../../types/product'
+import type { StoreProduct } from '../../types/api'
 import { formatRwf } from '../../utils/format'
 import { SunFrame } from './Horizon'
 import styles from './ProductCard.module.css'
 
 const TEXT = {
   soldOut: 'sold out',
+  viewOnly: 'view only',
 }
 
 interface ProductCardProps {
-  product: Product
+  product: StoreProduct
   /** opens the product view; the picture element is where its zoom starts */
-  onOpen: (product: Product, picture: HTMLElement) => void
+  onOpen: (product: StoreProduct, picture: HTMLElement) => void
 }
 
-/** One piece in the shop grid: a tiny horizon (or its cover photo), name, price, colour dots. */
+/** One piece in the shop grid: a tiny horizon (or its cover photo), name, price (or "view only"), colour dots. */
 export function ProductCard({ product, onOpen }: ProductCardProps) {
   const pictureRef = useRef<HTMLDivElement>(null)
-  const price = formatRwf(product.price)
+  // gallery pieces are shown, not sold: "view only" takes the price's place
+  const price = product.forSale ? formatRwf(product.price) : TEXT.viewOnly
   const cover = product.images?.[0]
 
   const open = () => {
