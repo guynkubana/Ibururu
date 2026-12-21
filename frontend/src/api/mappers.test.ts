@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import type { ApiProduct } from '../types/api'
 import {
+  colorAvailable,
   fillPaymentInstructions,
   findVariant,
   isSize,
   isStoreOpen,
   splitVariantName,
+  stockOf,
   toStoreProduct,
   toStoreProducts,
+  variantIdOf,
 } from './mappers'
 
 const KEY_ID = 'key-product'
@@ -111,6 +114,45 @@ describe('a product for sale', () => {
   it('gives an unknown colour the fallback swatch', () => {
     const variants = [{ id: 'x', name: 'Moss / M', priceOverride: null, inventoryCount: 1 }]
     expect(toStoreProduct(tee({ variants }), 0).colors[0].hex).toBe('#B8B2A7')
+  })
+})
+
+describe('what can be ordered', () => {
+  const product = toStoreProduct(tee(), 0)
+
+  it('adds up the stock of every combination', () => {
+    expect(product.stock).toBe(5)
+  })
+
+  it('gives the stock of a size in the chosen colour', () => {
+    expect(stockOf(product, 'M', 'Black')).toBe(0)
+    expect(stockOf(product, 'M', 'White')).toBe(1)
+    expect(stockOf(product, 'S', 'White')).toBe(0)
+    expect(stockOf(product, 'XL', 'White')).toBe(0)
+  })
+
+  it('finds the combination id, or null for products without options', () => {
+    expect(variantIdOf(product, 'L', 'White')).toBe('wl')
+    expect(variantIdOf(product, 'XL', 'White')).toBeUndefined()
+    expect(variantIdOf(toStoreProduct(tee({ variants: [] }), 0), '', '')).toBeNull()
+  })
+
+  it('uses the product count when there are no options', () => {
+    const single = toStoreProduct(tee({ variants: [], inventoryCount: 4 }), 0)
+    expect(stockOf(single, '', '')).toBe(4)
+  })
+
+  it('knows when a whole colour is gone', () => {
+    const variants = tee().variants.map((v) => (v.name.startsWith('Black') ? { ...v, inventoryCount: 0 } : v))
+    const blackGone = toStoreProduct(tee({ variants }), 0)
+    expect(colorAvailable(blackGone, 'Black')).toBe(false)
+    expect(colorAvailable(blackGone, 'White')).toBe(true)
+  })
+
+  it('never lets a gallery product be ordered', () => {
+    const view = toStoreProduct(tee({ status: 'gallery' }), 0)
+    expect(stockOf(view, 'L', 'White')).toBe(0)
+    expect(colorAvailable(view, 'White')).toBe(false)
   })
 })
 

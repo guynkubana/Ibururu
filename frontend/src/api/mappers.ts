@@ -55,7 +55,8 @@ export function toStoreProduct(api: ApiProduct, index: number): StoreProduct {
   }))
   const forSale = api.status === 'active'
   // for products with options the product total is unreliable: count the combinations
-  const inStock = variants.length > 0 ? variants.some((v) => v.stock > 0) : api.inventoryCount > 0
+  const stock =
+    variants.length > 0 ? variants.reduce((sum, v) => sum + v.stock, 0) : Math.max(0, api.inventoryCount)
 
   return {
     id: api.id,
@@ -67,9 +68,10 @@ export function toStoreProduct(api: ApiProduct, index: number): StoreProduct {
     description: api.description ?? '',
     sizes: sortSizes(unique(variants.map((v) => v.size))),
     colors: unique(variants.map((v) => v.color)).map(swatchFor),
-    soldOut: forSale && !inStock,
+    soldOut: forSale && stock === 0,
     images: [...api.images].sort((a, b) => a.position - b.position).map((image) => image.url),
     forSale,
+    stock,
     variants,
   }
 }
@@ -87,6 +89,27 @@ export function isStoreOpen(list: readonly ApiProduct[], storeKeyProductId: stri
 /** The combination for a size and colour, if the product has it. */
 export function findVariant(product: StoreProduct, size: string, color: string): StoreVariant | undefined {
   return product.variants.find((v) => v.size === size && v.color === color)
+}
+
+/**
+ * How many of this size and colour can be ordered ("" = the product has no such
+ * option). 0 for gallery products and missing combinations.
+ */
+export function stockOf(product: StoreProduct, size: string, color: string): number {
+  if (!product.forSale) return 0
+  if (product.variants.length === 0) return product.stock
+  return findVariant(product, size, color)?.stock ?? 0
+}
+
+/** The combination id to send with an order: null when the product has no options. */
+export function variantIdOf(product: StoreProduct, size: string, color: string): string | null | undefined {
+  if (product.variants.length === 0) return null
+  return findVariant(product, size, color)?.id
+}
+
+/** False when every size of this colour is gone (or the product is not for sale). */
+export function colorAvailable(product: StoreProduct, color: string): boolean {
+  return product.forSale && product.variants.some((v) => v.color === color && v.stock > 0)
 }
 
 /**

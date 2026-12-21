@@ -122,6 +122,8 @@ export interface StoreVariant {
 export interface StoreProduct extends Product {
   /** false for gallery products: no price, no sizes, no add to bag */
   forSale: boolean
+  /** pieces left: the combinations added up, or the product's own count when it has no options */
+  stock: number
   /** empty when the product has no options */
   variants: readonly StoreVariant[]
 }
