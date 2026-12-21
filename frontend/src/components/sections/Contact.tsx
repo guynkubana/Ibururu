@@ -113,7 +113,7 @@ export function Contact() {
           />
           <div className={styles.actions}>
             <span className={styles.note}>{TEXT.note}</span>
-            <ButtonLink href={mailto} onClick={send}>
+            <ButtonLink href={mailto} target="_blank" rel="noopener" onClick={send}>
               {TEXT.send}
             </ButtonLink>
           </div>
