@@ -40,7 +40,9 @@ const TEXT = {
 
 /** how long the picture takes to fly between the card and the view (matches the CSS transition) */
 const FLIGHT_MS = 820
-/** after "add to cart": wait for the picture to fly back, then open the cart */
+/** after "add to cart": the view stays this long so "added to your cart" can be read */
+const ADDED_READ_MS = 1400
+/** then the picture flies back, and the cart opens after this */
 const OPEN_CART_DELAY_MS = 950
 /** a sideways swipe longer than this changes the picture */
 const SWIPE_MIN_PX = 40
@@ -115,6 +117,9 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
   const pendingOpen = useRef(false)
   const touchStartX = useRef<number | null>(null)
   const timers = useRef<number[]>([])
+  /** changes on every add and every open: a pending "close after adding" only runs if it still matches */
+  const addToken = useRef(0)
+  const adding = useRef(false)
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms))
@@ -139,6 +144,8 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
     (next: StoreProduct, picture: HTMLElement) => {
       if (busy.current || product) return
       busy.current = true
+      addToken.current++
+      adding.current = false
       sourceRef.current = picture
       pictureRef.current?.classList.remove(styles.fade)
       setProduct(next)
@@ -275,16 +282,29 @@ export function ProductView({ ref, onAdd, onOpenCart }: ProductViewProps) {
     setMessage('')
   }
 
+  // the newest close, for the timer below (it would otherwise use the close from when it was set)
+  const closeRef = useRef(close)
+  useEffect(() => {
+    closeRef.current = close
+  })
+
   const add = () => {
-    if (addDisabled || busy.current || !product) return
+    if (addDisabled || busy.current || adding.current || !product) return
     const result = onAdd(product, size, color)
     if (result !== 'added') {
       setMessage(result === 'limit' ? (size ? TEXT.limit : TEXT.limitOneSize) : TEXT.soldOut)
       return
     }
     setMessage(TEXT.added)
-    close()
-    later(onOpenCart, OPEN_CART_DELAY_MS)
+    // let the message be read, then fly back and open the cart (unless the view was closed meanwhile)
+    adding.current = true
+    const token = ++addToken.current
+    later(() => {
+      adding.current = false
+      if (token !== addToken.current) return
+      closeRef.current()
+      later(onOpenCart, OPEN_CART_DELAY_MS)
+    }, ADDED_READ_MS)
   }
 
   const current = slides[slide]
