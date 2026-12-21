@@ -120,6 +120,9 @@ export function useCart(products: readonly StoreProduct[], ready: boolean) {
     setLines((current) => current.filter((_, i) => i !== index))
   }, [])
 
+  /** Empty the bag (after an order). */
+  const clear = useCallback(() => setLines([]), [])
+
   const items = useMemo<CartItem[]>(
     () =>
       lines.flatMap((line) => {
@@ -135,5 +138,5 @@ export function useCart(products: readonly StoreProduct[], ready: boolean) {
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
   const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0)
 
-  return { items, count, subtotal, add, change, remove }
+  return { items, count, subtotal, add, change, remove, clear }
 }
