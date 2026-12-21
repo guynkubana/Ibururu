@@ -62,7 +62,7 @@ interface CheckoutProps {
   onEditCart: () => void
   /** the order went through: show how to pay */
   onOrderPlaced: (order: PlacedOrder) => void
-  /** a piece in the bag could not be ordered: fetch fresh stock */
+  /** a piece in the bag could not be ordered: the stock shown is out of date */
   onStockChanged: () => void
 }
 
