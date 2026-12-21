@@ -1,6 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { placePolaroids, useAlbum, type AlbumPage } from '../../hooks/useAlbum'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { placePolaroids, useAlbum } from '../../hooks/useAlbum'
+import type { StoreStatus } from '../../hooks/useStoreData'
+import type { StoreProduct } from '../../types/api'
+import type { LookbookPhoto } from '../../types/media'
+import type { AlbumPage } from '../../utils/albumPages'
 import { BinderRings, Holes } from '../ui/BinderRings'
+import { Button } from '../ui/Button'
 import { PhotoZoom, type PhotoZoomHandle } from '../ui/PhotoZoom'
 import { Polaroid } from '../ui/Polaroid'
 import styles from './Lookbook.module.css'
@@ -9,6 +14,9 @@ const TEXT = {
   page: 'Lookbook',
   previous: 'Previous page',
   next: 'Next page',
+  failed: 'The shop couldn’t load.',
+  retry: 'try again',
+  empty: 'New pieces soon.',
 }
 
 interface FaceProps {
@@ -23,7 +31,7 @@ function Face({ page, onBack, onOpenPhoto }: FaceProps) {
   const side = onBack ? `${styles.face} ${styles.back} ${styles.left}` : `${styles.face} ${styles.right}`
   const holesSide = onBack ? 'left' : 'right'
 
-  if (page.kind !== 'photos') {
+  if (page.kind === 'cover' || page.kind === 'backCover') {
     return (
       <div className={`${side} ${styles.cover}`}>
         <Holes side={holesSide} cover />
@@ -35,16 +43,44 @@ function Face({ page, onBack, onOpenPhoto }: FaceProps) {
   return (
     <div className={`${side} ${styles.paper}`}>
       <Holes side={holesSide} />
-      {placePolaroids(page, onBack).map((placed, i) => (
-        <Polaroid key={i} placed={placed} onOpen={onOpenPhoto} />
-      ))}
+      {page.kind === 'photos' &&
+        placePolaroids(page, onBack).map((placed, i) => <Polaroid key={i} placed={placed} onOpen={onOpenPhoto} />)}
     </div>
   )
 }
 
-/** The lookbook: a ring-bound album that opens; click a page or use the arrows to turn it. */
-export function Lookbook() {
-  const { leaves, total, current, go, zIndexOf, stage } = useAlbum()
+interface LookbookProps {
+  /** the pieces from Mugikari, for sale and gallery */
+  products: readonly StoreProduct[]
+  status: StoreStatus
+  onRetry: () => void
+}
+
+/** The lookbook page: the album of pieces, or a short message when there are none to show. */
+export function Lookbook({ products, status, onRetry }: LookbookProps) {
+  const photos = useMemo<LookbookPhoto[]>(
+    () => products.map(({ images, sunk, name }) => ({ src: images?.[0] ?? '', sunk, name })),
+    [products],
+  )
+
+  if (photos.length > 0) return <Album photos={photos} />
+
+  // while loading the page stays quiet, like the shop
+  return (
+    <section className={styles.page} id="lookbook" aria-label={TEXT.page}>
+      {status !== 'loading' && (
+        <div className={styles.notice} role="status">
+          <p>{status === 'error' ? TEXT.failed : TEXT.empty}</p>
+          {status === 'error' && <Button onClick={onRetry}>{TEXT.retry}</Button>}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** A ring-bound album that opens; click a page or use the arrows to turn it. */
+function Album({ photos }: { photos: readonly LookbookPhoto[] }) {
+  const { leaves, total, current, go, zIndexOf, stage } = useAlbum(photos)
   const zoomRef = useRef<PhotoZoomHandle>(null)
   const [zoomed, setZoomed] = useState(false)
 

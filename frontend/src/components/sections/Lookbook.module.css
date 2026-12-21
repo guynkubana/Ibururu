@@ -25,6 +25,12 @@
   }
 }
 
+/* "the shop couldn't load" / "new pieces soon", as in the shop */
+.notice {
+  text-align: center;
+  font-weight: var(--fw-regular);
+}
+
 /* the album: an open book is 8:5, so each page is 4:5 */
 .album {
   position: relative;
