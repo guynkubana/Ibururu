@@ -1,0 +1,126 @@
+/* the receipt: a panel on screen, the whole page when printed */
+.receipt {
+  padding: 1.6rem 1.5rem;
+  background: color-mix(in srgb, var(--inv) 78%, transparent);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* the sun logo, drawn in the text colour like the one in the header */
+.logo {
+  --logo: url("/logo.png");
+  display: block;
+  width: var(--logo-w);
+  aspect-ratio: var(--logo-ratio);
+  background: var(--fg);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.ref {
+  text-align: right;
+  font-size: 1.1rem;
+}
+
+.ref small,
+.piece small {
+  display: block;
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+.customer {
+  padding: 1rem 0;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+
+.lines {
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: .55rem 0;
+}
+
+.quantity {
+  color: var(--mute);
+}
+
+.totals {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .3rem 0;
+}
+
+.total {
+  font-size: 1.15rem;
+}
+
+.payment {
+  padding: 1rem 0;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer {
+  padding-top: 1rem;
+  font-size: .85rem;
+  color: var(--mute);
+}
+
+/* printed or saved as PDF: only the receipt, in the dawn colours on paper */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :global(body) * {
+    visibility: hidden;
+  }
+
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+
+  .receipt {
+    --fg: var(--c-nuit);
+    --mute: var(--c-ink-mute);
+    --line: var(--c-line-dawn);
+    position: fixed;
+    inset: 0 0 auto;
+    color: var(--fg);
+    background: var(--c-paper);
+    border: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
