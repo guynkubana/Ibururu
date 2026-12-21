@@ -31,6 +31,8 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
       method: body === undefined ? 'GET' : 'POST',
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      // stock changes with every order: never use a stored copy
+      cache: 'no-store',
       signal: AbortSignal.timeout(mugikari.timeoutMs),
     })
   } catch {
