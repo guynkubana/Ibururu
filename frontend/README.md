@@ -71,7 +71,7 @@ Their API guide: https://mugikari.xyz/llms.txt?storeName=Ibururu
 | A piece's card (hour, sun position) and the swatch colours | `src/data/productLooks.ts` |
 | Film videos | put mp4s in `public/film/`, list them in `src/data/film.ts` |
 | Lookbook page layouts | `src/data/lookbook.ts` (the photos come from Mugikari) |
-| Policy details (days, email, phone, legal name, draft mode) | `src/data/policies.ts` |
+| Policy details (days, email, phone, legal name, date) | `src/data/policies.ts` |
 | Policy wording | `src/components/sections/Policies.tsx` |
 | Menu links | `src/data/navigation.ts` |
 | Time to pay, clock, storage keys | `src/config/site.ts` |

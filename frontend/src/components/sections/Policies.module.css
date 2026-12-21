@@ -93,21 +93,6 @@
   outline: none;
 }
 
-.banner {
-  margin: 0 0 2.2rem;
-  padding: .9rem 1rem;
-  border: 1px dashed var(--line);
-  font-size: .95rem;
-  color: var(--mute);
-}
-
-/* highlighted: still to confirm (only while the page is a draft) */
-.todo {
-  background: var(--c-highlight);
-  color: var(--fg);
-  padding: 0 .2em;
-}
-
 @media (max-width: 860px) {
   .page {
     padding-inline: 0;

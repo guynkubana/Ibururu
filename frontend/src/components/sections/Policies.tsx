@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext } from 'react'
 import { checkout } from '../../config/site'
 import { contactLinks, policyLinks } from '../../data/navigation'
 import { policy } from '../../data/policies'
@@ -11,30 +11,18 @@ import styles from './Policies.module.css'
 /*
   THE POLICIES PAGE
   The wording lives here; the details (days, email, phone, legal name…) come from
-  src/data/policies.ts. While `draft` is true there, a banner shows, the values listed
-  in `confirm` are highlighted, and the notes still to settle (yellow) are visible.
+  src/data/policies.ts. When you change either, update the date there too.
 */
 
 type ValueKey = PolicyValueKey | 'shipFee'
 
-const confirmList: readonly string[] = policy.confirm
-
 /** The delivery fee shown in the text: Mugikari's, or the one in config/site.ts until it loads. */
 const ShippingFee = createContext(checkout.shippingRwf)
 
-/** A detail from data/policies.ts, highlighted while it still needs confirming. */
+/** A detail from data/policies.ts, or the delivery fee. */
 function Value({ name }: { name: ValueKey }) {
   const shippingFee = useContext(ShippingFee)
-  const text = name === 'shipFee' ? formatRwf(shippingFee) : policy[name]
-  const unconfirmed = policy.draft && confirmList.includes(name)
-  return <span className={unconfirmed ? styles.todo : undefined}>{text}</span>
-}
-
-/** A note for you, shown only while the page is a draft. */
-function Todo({ children, block = false }: { children: ReactNode; block?: boolean }) {
-  if (!policy.draft) return null
-  const mark = <mark className={styles.todo}>{children}</mark>
-  return block ? <p>{mark}</p> : <span> {mark}</span>
+  return name === 'shipFee' ? formatRwf(shippingFee) : policy[name]
 }
 
 const [terms, shipping, returns, privacy] = policyLinks
@@ -67,13 +55,6 @@ function PoliciesPage({ hash }: { hash: string }) {
           <p className={styles.updated}>
             Last updated <Value name="updated" />
           </p>
-          {policy.draft && (
-            <div className={styles.banner}>
-              Draft: this page is a starting point, not legal advice. The highlighted details still need your
-              confirmation, and a Rwandan lawyer should read it before launch. Set draft to false in
-              src/data/policies.ts when it is final.
-            </div>
-          )}
 
           <section id={terms.sectionId} data-h={terms.href}>
             <h2>Terms of sale</h2>
@@ -81,20 +62,17 @@ function PoliciesPage({ hash }: { hash: string }) {
             <h3>Who we are</h3>
             <p>
               IBURURU is a clothing brand based in Kigali, Rwanda.
-              {policy.legalName ? (
-                <span>
+              {policy.legalName && (
+                <>
                   {' '}
                   Registered as <Value name="legalName" />.
-                </span>
-              ) : (
-                <Todo>Add your registered business name and tax number in legalName (src/data/policies.ts).</Todo>
+                </>
               )}
             </p>
             <h3>Prices</h3>
             <p>
               All prices are in Rwandan francs (rwf). Delivery is added at checkout, and the total you see before
-              you pay is the total you pay.
-              <Todo>Say here whether prices include VAT.</Todo>
+              you pay is the total you pay: there are no other taxes or fees to add.
             </p>
             <h3>Orders</h3>
             <p>
@@ -164,7 +142,8 @@ function PoliciesPage({ hash }: { hash: string }) {
             <h3>What can be returned</h3>
             <p>
               Items must be unworn, unwashed and in their original condition, with any labels still attached.
-              <Todo>List anything that cannot be returned, such as final-sale pieces or prints.</Todo>
+              Pieces sold as final sale, and pieces made or altered for you, cannot be returned unless they are
+              faulty.
             </p>
             <h3>How to return an item</h3>
             <ol>
@@ -173,7 +152,6 @@ function PoliciesPage({ hash }: { hash: string }) {
               <li>
                 Send the item back. You pay for the return delivery, unless the item is faulty or we sent the wrong
                 one.
-                <Todo>Confirm who pays for return delivery.</Todo>
               </li>
             </ol>
             <h3>Exchanges</h3>
@@ -202,11 +180,6 @@ function PoliciesPage({ hash }: { hash: string }) {
               058/2021 of 13/10/2021 relating to the protection of personal data and privacy. This page explains
               what we collect and why.
             </p>
-            <Todo block>
-              Check with a lawyer whether you must register with the National Cyber Security Authority (NCSA) as a
-              data controller, and where your sign-up and order data is stored. The law restricts storing personal
-              data outside Rwanda without NCSA authorisation, which matters for form, email and hosting services.
-            </Todo>
             <h3>What we collect</h3>
             <ul>
               <li>When you join the list: your email address.</li>
@@ -218,7 +191,6 @@ function PoliciesPage({ hash }: { hash: string }) {
                 In your browser: your cart, the details you type at checkout, your latest order and its receipt,
                 and your light or dark setting are saved on your own device so you can come back to them. We do
                 not use advertising or tracking cookies.
-                <Todo>Update this if you add analytics.</Todo>
               </li>
             </ul>
             <h3>Why we use it</h3>
@@ -234,14 +206,12 @@ function PoliciesPage({ hash }: { hash: string }) {
             <p>
               Only the people who help us run your order: Mugikari, the service that stores our orders, customer
               details and email list; our delivery partners (your name, phone number and address); and our website
-              and email services. We never sell your data.
-              <Todo>Name your delivery partner and services, and say where they and Mugikari store data.</Todo>
+              and email services. Some of these services may store data outside Rwanda. We never sell your data.
             </p>
             <h3>How long we keep it</h3>
             <p>
-              We keep order records for as long as we need them to run the business and to meet legal and tax
-              duties.
-              <Todo>Say how long, for example 5 years.</Todo> Email-list addresses are kept until you unsubscribe.
+              We keep order records for as long as Rwandan tax and business law requires, and then delete them.
+              Email-list addresses are kept until you unsubscribe.
             </p>
             <h3>Your rights</h3>
             <p>
