@@ -116,18 +116,20 @@ function safePaymentUrl(value: unknown): string | null {
 interface CheckoutProps {
   items: CartItem[]
   subtotal: number
+  /** delivery fee from Mugikari, in RWF */
+  shippingFee: number
   onEditCart: () => void
 }
 
 /** The checkout page: contact, delivery in Rwanda, payment choice, and the order summary. */
-export function Checkout({ items, subtotal, onEditCart }: CheckoutProps) {
+export function Checkout({ items, subtotal, shippingFee, onEditCart }: CheckoutProps) {
   const { form, errors, setField, blurField, setOption, validate } = useCheckoutForm()
   const [message, setMessage] = useState({ text: '', preview: false })
   const [busy, setBusy] = useState(false)
   const messageRef = useRef<HTMLDivElement>(null)
 
   const hasItems = items.length > 0
-  const shipping = subtotal > 0 ? checkout.shippingRwf : 0
+  const shipping = subtotal > 0 ? shippingFee : 0
   const totals: Totals = { subtotal, shipping, total: subtotal + shipping }
   const momo = paysByMobileMoney(form)
 

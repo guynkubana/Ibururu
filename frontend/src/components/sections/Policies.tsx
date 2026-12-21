@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { checkout } from '../../config/site'
 import { contactLinks, policyLinks } from '../../data/navigation'
 import { policy } from '../../data/policies'
@@ -19,9 +19,13 @@ type ValueKey = PolicyValueKey | 'shipFee'
 
 const confirmList: readonly string[] = policy.confirm
 
+/** The delivery fee shown in the text: Mugikari's, or the one in config/site.ts until it loads. */
+const ShippingFee = createContext(checkout.shippingRwf)
+
 /** A detail from data/policies.ts, highlighted while it still needs confirming. */
 function Value({ name }: { name: ValueKey }) {
-  const text = name === 'shipFee' ? formatRwf(checkout.shippingRwf) : policy[name]
+  const shippingFee = useContext(ShippingFee)
+  const text = name === 'shipFee' ? formatRwf(shippingFee) : policy[name]
   const unconfirmed = policy.draft && confirmList.includes(name)
   return <span className={unconfirmed ? styles.todo : undefined}>{text}</span>
 }
@@ -38,9 +42,20 @@ const [terms, shipping, returns, privacy] = policyLinks
 interface PoliciesProps {
   /** the address hash, e.g. "#returns", to jump to that section */
   hash: string
+  /** delivery fee from Mugikari, in RWF */
+  shippingFee: number
 }
 
-export function Policies({ hash }: PoliciesProps) {
+/** The policies page, with Mugikari's delivery fee in its text. */
+export function Policies({ hash, shippingFee }: PoliciesProps) {
+  return (
+    <ShippingFee value={shippingFee}>
+      <PoliciesPage hash={hash} />
+    </ShippingFee>
+  )
+}
+
+function PoliciesPage({ hash }: { hash: string }) {
   const { pageRef, tocRef, active } = usePolicySections(hash)
 
   return (
