@@ -1,26 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  PAGE_LAYOUTS,
-  PHOTOS_PER_PAGE,
-  POLAROID_WIDTH,
-  SAFE_AREA,
-  photos,
-} from '../data/lookbook'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { PAGE_LAYOUTS, POLAROID_WIDTH, SAFE_AREA } from '../data/lookbook'
 import type { LookbookPhoto } from '../types/media'
-
-/** One side of a leaf. */
-export type AlbumPage =
-  | { kind: 'cover' }
-  | { kind: 'photos'; index: number; photos: readonly LookbookPhoto[] }
-  | { kind: 'blank' }
-  | { kind: 'backCover' }
-
-export interface Leaf {
-  /** the right-hand page while the leaf is unturned */
-  front: AlbumPage
-  /** the left-hand page once it is turned */
-  back: AlbumPage
-}
+import { buildLeaves, type AlbumPage } from '../utils/albumPages'
 
 /** Where the album is: closed on its cover, open, or closed on its back. */
 export type AlbumStage = 'closed' | 'open' | 'end'
@@ -48,17 +29,6 @@ const TURN_MS = 1150
 /** the turning leaf stays on top while it moves */
 const TURNING_Z = 99
 
-/** cover, the photo pages, a blank page if needed so leaves pair up, back cover */
-function buildPages(): AlbumPage[] {
-  const pages: AlbumPage[] = [{ kind: 'cover' }]
-  for (let i = 0; i < photos.length; i += PHOTOS_PER_PAGE) {
-    pages.push({ kind: 'photos', index: i / PHOTOS_PER_PAGE, photos: photos.slice(i, i + PHOTOS_PER_PAGE) })
-  }
-  if ((pages.length + 1) % 2) pages.push({ kind: 'blank' })
-  pages.push({ kind: 'backCover' })
-  return pages
-}
-
 const round2 = (n: number) => +n.toFixed(2)
 
 /**
@@ -67,7 +37,8 @@ const round2 = (n: number) => +n.toFixed(2)
  * where the holes and coils are). On the back of a leaf everything is mirrored.
  */
 export function placePolaroids(page: Extract<AlbumPage, { kind: 'photos' }>, onBack: boolean): PlacedPolaroid[] {
-  const layout = PAGE_LAYOUTS[page.index % PAGE_LAYOUTS.length]
+  const layouts = PAGE_LAYOUTS[page.photos.length]
+  const layout = layouts[page.index % layouts.length]
   const w = POLAROID_WIDTH
   const edge = SAFE_AREA.edge * 100
   const x0 = SAFE_AREA.spine * 100
@@ -96,16 +67,13 @@ export function placePolaroids(page: Extract<AlbumPage, { kind: 'photos' }>, onB
   })
 }
 
-const PAGES = buildPages()
-const LEAVES: Leaf[] = PAGES.filter((_, i) => i % 2 === 0).map((front, i) => ({
-  front,
-  back: PAGES[2 * i + 1],
-}))
-
-/** The album: its leaves, which one is open, and turning pages. */
-export function useAlbum() {
-  const total = LEAVES.length
-  const [current, setCurrent] = useState(0)
+/** The album: its leaves (as many as the photos need), which one is open, and turning pages. */
+export function useAlbum(photos: readonly LookbookPhoto[]) {
+  const leaves = useMemo(() => buildLeaves(photos), [photos])
+  const total = leaves.length
+  const [opened, setOpened] = useState(0)
+  // fresh products can make the album thinner
+  const current = Math.min(opened, total)
   const [turning, setTurning] = useState<number | null>(null)
   const timer = useRef<number | undefined>(undefined)
 
@@ -116,7 +84,7 @@ export function useAlbum() {
     (n: number) => {
       if (n < 0 || n > total || n === current) return
       setTurning(n > current ? current : n)
-      setCurrent(n)
+      setOpened(n)
       window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => setTurning(null), TURN_MS)
     },
@@ -128,5 +96,5 @@ export function useAlbum() {
 
   const stage: AlbumStage = current === 0 ? 'closed' : current === total ? 'end' : 'open'
 
-  return { leaves: LEAVES, total, current, go, zIndexOf, stage }
+  return { leaves, total, current, go, zIndexOf, stage }
 }
