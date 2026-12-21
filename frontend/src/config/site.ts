@@ -30,6 +30,22 @@ export const drop = {
   signupEndpoint: text(env.VITE_SIGNUP_ENDPOINT, ''),
 }
 
+/**
+ * Mugikari: products, stock and orders come from here. Every value is public by
+ * design (the store name is how the website identifies itself; there is no secret).
+ */
+export const mugikari = {
+  apiBase: text(env.VITE_MUGIKARI_API, 'https://api.mugikari.xyz/api/public'),
+  storeName: text(env.VITE_MUGIKARI_STORE, 'Ibururu'),
+  /**
+   * id of the hidden "store key" product: while it is listed (status gallery or active)
+   * the site is open for everyone; while it is a draft, the holding page shows.
+   */
+  storeKeyProductId: text(env.VITE_STORE_KEY_PRODUCT_ID, ''),
+  /** give up on a request after this long */
+  timeoutMs: 15000,
+}
+
 /** Checkout and payment (Xentripay, through your own server). */
 export const checkout = {
   /** flat delivery fee anywhere in Rwanda, in RWF (PLACEHOLDER: set your real fee). */
