@@ -5,9 +5,9 @@ export interface ProductColor {
   hex: string
 }
 
-/** One piece in the shop. Add or remove pieces in src/data/products.ts. */
+/** One piece in the shop. The pieces come from Mugikari. */
 export interface Product {
-  /** Unique, never reused. Saved in customers' bags, so don't change it once live. */
+  /** Mugikari's id. Saved in customers' bags. */
   id: string
   name: string
   /** Price in Rwandan francs (whole number). */
@@ -24,6 +24,6 @@ export interface Product {
   /** Colours to choose from. Empty = none. */
   colors: readonly ProductColor[]
   soldOut?: boolean
-  /** Picture paths in /public (the first is the card cover). Empty or missing = sample sun frames. */
+  /** Picture addresses (the first is the card cover). Empty or missing = sample sun frames. */
   images?: readonly string[]
 }

@@ -8,7 +8,7 @@ import type { Policy } from '../types/policy'
 */
 export const policy: Policy = {
   draft: true,
-  updated: '31 October 2026',
+  updated: '21 December 2026',
   legalName: '', // e.g. "IBURURU Ltd, TIN 000000000". Leave "" until you have it.
   email: 'ibururukgl@gmail.com',
   phone: '+250 786 214 800',

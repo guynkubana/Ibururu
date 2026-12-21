@@ -105,9 +105,8 @@ function PoliciesPage({ hash }: { hash: string }) {
             </p>
             <h3>Payment</h3>
             <p>
-              You pay online at checkout, by mobile money or by card. Payments are handled by our payment
-              provider. We do not see or store your card number or your mobile money PIN. If a payment fails, the
-              order is not placed.
+              You pay by mobile money (MoMo). After you place your order we show you how to pay. Please pay within{' '}
+              {checkout.payWithinHours} hours, or we may cancel the order. We never ask for your mobile money PIN.
             </p>
             <h3>Colors and sizing</h3>
             <p>
@@ -185,9 +184,9 @@ function PoliciesPage({ hash }: { hash: string }) {
             </p>
             <h3>Refunds</h3>
             <p>
-              Once we have received and checked your return, we will refund the price of the item to the payment
-              method you used (mobile money or card) within <Value name="refundDays" /> days. Delivery fees are
-              refunded only if the item was faulty or the wrong one.
+              Once we have received and checked your return, we will refund the price of the item to your mobile
+              money account within <Value name="refundDays" /> days. Delivery fees are refunded only if the item
+              was faulty or the wrong one.
             </p>
             <h3>Faulty or wrong items</h3>
             <p>
@@ -213,12 +212,12 @@ function PoliciesPage({ hash }: { hash: string }) {
               <li>When you join the list: your email address.</li>
               <li>
                 When you order: your name, email, phone number, delivery address and notes, the items you ordered,
-                your payment method, and the mobile money number if you use one.
+                and the mobile money number you pay from if you give us a different one.
               </li>
               <li>
-                In your browser: your cart, the details you type at checkout and your light or dark setting are
-                saved on your own device so you do not have to type them again. We do not use advertising or
-                tracking cookies.
+                In your browser: your cart, the details you type at checkout, your latest order and its receipt,
+                and your light or dark setting are saved on your own device so you can come back to them. We do
+                not use advertising or tracking cookies.
                 <Todo>Update this if you add analytics.</Todo>
               </li>
             </ul>
@@ -233,10 +232,10 @@ function PoliciesPage({ hash }: { hash: string }) {
             </ul>
             <h3>Who we share it with</h3>
             <p>
-              Only the people who help us run your order: our payment provider (to process your payment), our
-              delivery partners (your name, phone number and address), and our website and email services. We never
-              sell your data.
-              <Todo>Name your payment provider, delivery partner and services, and say where they store data.</Todo>
+              Only the people who help us run your order: Mugikari, the service that stores our orders, customer
+              details and email list; our delivery partners (your name, phone number and address); and our website
+              and email services. We never sell your data.
+              <Todo>Name your delivery partner and services, and say where they and Mugikari store data.</Todo>
             </p>
             <h3>How long we keep it</h3>
             <p>
@@ -261,9 +260,8 @@ function PoliciesPage({ hash }: { hash: string }) {
             </p>
             <h3>Security</h3>
             <p>
-              We use secure payment providers and keep your details only where they are needed. No system is
-              perfectly secure. If a breach affects your data, we will tell you and the authorities as the law
-              requires.
+              We keep your details only where they are needed. No system is perfectly secure. If a breach affects
+              your data, we will tell you and the authorities as the law requires.
             </p>
           </section>
 

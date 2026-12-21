@@ -4,7 +4,7 @@
   variables (see .env.example). Everything else that is a setting lives here.
 
   Note: every VITE_ variable ends up inside the public website code. Never put a
-  secret (like a Xentripay key) in one. The drop password is kept only as a
+  secret in one. The drop password is kept only as a
   fingerprint, but the gate is still a light one for casual visitors, not real protection.
 */
 

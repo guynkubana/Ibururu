@@ -24,11 +24,13 @@ so it never reaches GitHub.
 | --- | --- |
 | `VITE_DROP_LIVE` | only used when Mugikari can't be reached: `false` = holding page, `true` = the full site. Normally **Settings → Coming Soon Mode** in Mugikari opens and closes the site |
 | `VITE_DROP_PASSWORD_HASH` | fingerprint of the password typed on the holding page to preview the live site (see below) |
+| `VITE_MUGIKARI_API` | the address of Mugikari's public API |
+| `VITE_MUGIKARI_STORE` | the store's name in Mugikari |
 
 **Every `VITE_` value ends up in the public website code.** It keeps values out of
 GitHub, not away from visitors. The drop password is a light gate only; for real
 privacy before launch, use your host's password protection. Never put a secret
-key (such as Xentripay's) in this folder: it belongs on the payment server only.
+key in this folder: it belongs on a server only.
 
 Vite restarts by itself when `.env.local` changes.
 
@@ -44,24 +46,36 @@ The website never holds the password itself, only a fingerprint of it.
 Empty or missing = no password opens the site. The check needs https (or localhost),
 so opening the dev server from a phone by its network address won't unlock.
 
+## Mugikari
+
+Products, stock, orders and newsletter sign-ups live in the owner's
+[Mugikari](https://mugikari.xyz) dashboard; the website only reads and sends them.
+Their API guide: https://mugikari.xyz/llms.txt?storeName=Ibururu
+
+- **Open or close the site:** Settings → Coming Soon Mode. On = the holding page, off =
+  the site is open. No redeploy needed.
+- **Product status:** `active` = for sale, `gallery` = shown as "view only" without a
+  price, `draft` = hidden. Active and gallery pieces also fill the lookbook, one photo each.
+- **Sizes and colours** are the product's options. A combination with 0 stock is crossed out.
+- **Payment instructions:** write `{total}` and `{order}` where the order's total and
+  number should appear, e.g. `*182*8*1*000000*{total}#`.
+- **Unpaid orders** are not cancelled automatically: cancel them in the dashboard, which
+  puts the stock back. The hours shown to buyers are `payWithinHours` in `src/config/site.ts`.
+- **A different MoMo number** given at checkout is in the order's delivery notes.
+
 ## Everyday changes
 
 | To change… | Edit |
 | --- | --- |
-| Products (add, remove, prices, colours, sizes) | `src/data/products.ts` |
-| Product photos | put files in `public/products/`, list them in the product's `images` |
+| Products, photos, prices, sizes, stock, delivery fee | the Mugikari dashboard (see above) |
+| A piece's card (hour, sun position) and the swatch colours | `src/data/productLooks.ts` |
 | Film videos | put mp4s in `public/film/`, list them in `src/data/film.ts` |
-| Lookbook photos | put files in `public/lookbook/`, list them in `src/data/lookbook.ts` |
+| Lookbook page layouts | `src/data/lookbook.ts` (the photos come from Mugikari) |
 | Policy details (days, email, phone, legal name, draft mode) | `src/data/policies.ts` |
 | Policy wording | `src/components/sections/Policies.tsx` |
 | Menu links | `src/data/navigation.ts` |
-| Shipping fee, clock, storage keys | `src/config/site.ts` |
+| Time to pay, clock, storage keys | `src/config/site.ts` |
 | Colours, fonts, sizes, timings | `src/styles/global.css` (the tokens at the top) |
-
-To add a product, copy one block in `products.ts`, give it a new unique `id`, and
-change the values. Don't change the `id` of a product once the site is live:
-customers' saved carts use it. TypeScript flags typos (such as `prise:`) in VS Code
-and stops the build.
 
 ## Folder layout
 
@@ -70,10 +84,11 @@ public/            files served as they are (logo, photos, videos)
 src/
   components/
     layout/        the frame: Scene, Header, Menu
-    sections/      one per page: Holding, Shop, Checkout, Film, Lookbook, Policies, Contact
+    sections/      one per page: Holding, Shop, Checkout, Order, Film, Lookbook, Policies, Contact
     ui/            reusable pieces: Button, Horizon, ProductCard, CartDrawer, …
   config/site.ts   settings (reads .env.local)
-  data/            content: products, policies, menu, film, lookbook, districts
+  api/             talks to Mugikari and turns its products into ours
+  data/            content: product looks, policies, menu, film, lookbook, districts
   hooks/           behaviour: cart, checkout form, routing, season, album…
   styles/global.css  the only global stylesheet: tokens, dawn/twilight themes, base
   types/           the shape of products, cart lines, policies, media
