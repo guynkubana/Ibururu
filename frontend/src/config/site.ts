@@ -50,6 +50,8 @@ export const mugikari = {
 export const checkout = {
   /** flat delivery fee anywhere in Rwanda, in RWF (PLACEHOLDER: set your real fee). */
   shippingRwf: 3000,
+  /** unpaid orders are cancelled after this many hours (shown on the confirmation) */
+  payWithinHours: 24,
   /** false = checkout works but only shows a preview message when someone pays. */
   paymentReady: flag(env.VITE_PAYMENT_READY, false),
   /** YOUR server's URL (not Xentripay directly). It replies with {"url": "..."}. */
