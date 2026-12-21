@@ -50,6 +50,11 @@ export function useStoreData() {
     setAttempt((n) => n + 1)
   }, [])
 
+  /** The stock has changed (an order, or a refusal): the next `refresh` reloads whatever its age. */
+  const expire = useCallback(() => {
+    if (loadedAt.current !== 0) loadedAt.current = 1
+  }, [])
+
   const products = useMemo(() => toStoreProducts(loaded.list, mugikari.storeKeyProductId), [loaded.list])
 
   return {
@@ -60,5 +65,6 @@ export function useStoreData() {
     storeOpen: isStoreOpen(loaded.list, mugikari.storeKeyProductId),
     retry,
     refresh,
+    expire,
   }
 }
