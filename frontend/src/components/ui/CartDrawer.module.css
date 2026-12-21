@@ -151,6 +151,13 @@
   outline: none;
 }
 
+/* "that's all we have": the "+" went past the stock */
+.limit {
+  margin-top: .35rem;
+  font-size: .85rem;
+  color: var(--err);
+}
+
 .quantity span {
   min-width: 1.8rem;
   text-align: center;

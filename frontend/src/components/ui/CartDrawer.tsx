@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type MouseEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react'
 import { PAGE_HREFS } from '../../hooks/useHashRoute'
 import type { CartItem } from '../../hooks/useCart'
 import { formatRwf } from '../../utils/format'
@@ -16,9 +16,13 @@ const TEXT = {
   subtotal: 'subtotal',
   checkout: 'checkout',
   shippingNote: 'Shipping calculated at checkout (Rwandan flat rate)',
+  limit: 'That’s all we have in that size.',
+  limitOneSize: 'That’s all we have.',
 }
 
 const DETAIL_SEPARATOR = ' · '
+
+const keyOf = (item: CartItem) => `${item.productId}|${item.color}|${item.size}`
 
 interface CartDrawerProps {
   open: boolean
@@ -32,6 +36,29 @@ interface CartDrawerProps {
 
 /** The cart: slides in from the right over a dimmed page. */
 export function CartDrawer({ open, items, count, subtotal, onClose, onChange, onRemove }: CartDrawerProps) {
+  /** the line whose "+" hit the stock, showing the red note */
+  const [limitKey, setLimitKey] = useState<string | null>(null)
+  if (!open && limitKey !== null) setLimitKey(null)
+
+  const more = (item: CartItem, index: number) => {
+    if (item.quantity >= item.stock) {
+      setLimitKey(keyOf(item))
+      return
+    }
+    setLimitKey(null)
+    onChange(index, 1)
+  }
+
+  const fewer = (index: number) => {
+    setLimitKey(null)
+    onChange(index, -1)
+  }
+
+  const removeLine = (index: number) => {
+    setLimitKey(null)
+    onRemove(index)
+  }
+
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
@@ -71,7 +98,7 @@ export function CartDrawer({ open, items, count, subtotal, onClose, onChange, on
             <div className={`voice ${styles.empty}`}>{TEXT.empty}</div>
           ) : (
             items.map((item, index) => (
-              <div className={styles.item} key={`${item.productId}|${item.color}|${item.size}`}>
+              <div className={styles.item} key={keyOf(item)}>
                 <i
                   className={styles.swatch}
                   style={item.swatch ? ({ '--m': item.swatch } as CSSProperties) : undefined}
@@ -82,18 +109,23 @@ export function CartDrawer({ open, items, count, subtotal, onClose, onChange, on
                     {[item.color, item.size].filter(Boolean).join(DETAIL_SEPARATOR)}
                   </div>
                   <div className={styles.quantity}>
-                    <button type="button" aria-label={TEXT.fewer} onClick={() => onChange(index, -1)}>
+                    <button type="button" aria-label={TEXT.fewer} onClick={() => fewer(index)}>
                       &minus;
                     </button>
                     <span>{item.quantity}</span>
-                    <button type="button" aria-label={TEXT.more} onClick={() => onChange(index, 1)}>
+                    <button type="button" aria-label={TEXT.more} onClick={() => more(item, index)}>
                       +
                     </button>
                   </div>
+                  {limitKey === keyOf(item) && (
+                    <div className={styles.limit} role="status">
+                      {item.size ? TEXT.limit : TEXT.limitOneSize}
+                    </div>
+                  )}
                 </div>
                 <div className={styles.right}>
                   <div className={styles.lineTotal}>{formatRwf(item.lineTotal)}</div>
-                  <button type="button" className={styles.remove} onClick={() => onRemove(index)}>
+                  <button type="button" className={styles.remove} onClick={() => removeLine(index)}>
                     {TEXT.remove}
                   </button>
                 </div>
