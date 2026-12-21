@@ -1,4 +1,5 @@
 import { useRef, useState, type SubmitEvent } from 'react'
+import { ApiError, subscribe } from '../../api/client'
 import { drop } from '../../config/site'
 import { contactLinks, POLICIES_HREF } from '../../data/navigation'
 import { policy } from '../../data/policies'
@@ -15,12 +16,9 @@ const TEXT = {
   logoLabel: 'IBURURU: switch between dawn and twilight',
   logoTitle: 'Switch between dawn and twilight',
   invalid: 'Please enter a valid email.',
-  openEmailApp: 'Your email app should open. Press send to finish.',
   wait: 'One moment…',
   joined: 'You’re on the list. Thank you.',
   failed: `Something went wrong. Try again or write to ${policy.email}.`,
-  mailSubject: 'subscribe me to ibururu',
-  mailBody: 'please add me to the list: ',
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -44,40 +42,34 @@ export function Holding({
   onUnlock,
   onToggleSeason,
 }: HoldingProps) {
-  const formRef = useRef<HTMLFormElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const knowRef = useRef<HTMLButtonElement>(null)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [joined, setJoined] = useState(false)
 
+  /** Adds the email to the newsletter in Mugikari. */
   const signUp = async (event: SubmitEvent) => {
     event.preventDefault()
+    if (busy) return
     const email = emailRef.current?.value.trim() ?? ''
     if (!EMAIL_PATTERN.test(email)) {
       setMessage(TEXT.invalid)
       emailRef.current?.focus()
       return
     }
-    if (!drop.signupEndpoint) {
-      setMessage(TEXT.openEmailApp)
-      window.location.href = `${contactLinks.email.href}?subject=${encodeURIComponent(TEXT.mailSubject)}&body=${encodeURIComponent(TEXT.mailBody + email)}`
-      return
-    }
     setBusy(true)
     setMessage(TEXT.wait)
     try {
-      const response = await fetch(drop.signupEndpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(formRef.current ?? undefined),
-      })
-      if (!response.ok) throw new Error(String(response.status))
+      await subscribe(email)
       setJoined(true)
       setMessage(TEXT.joined)
-    } catch {
+    } catch (error) {
       setBusy(false)
-      setMessage(TEXT.failed)
+      // Mugikari checks the address too
+      const refused = error instanceof ApiError && error.code === 'VALIDATION_ERROR'
+      setMessage(refused ? TEXT.invalid : TEXT.failed)
+      if (refused) emailRef.current?.focus()
     }
   }
 
@@ -94,7 +86,7 @@ export function Holding({
             <h1 className={styles.title}>{TEXT.title}</h1>
             <p className={styles.note}>{drop.note}</p>
             {!joined && (
-              <form ref={formRef} className={styles.row} noValidate onSubmit={signUp}>
+              <form className={styles.row} noValidate onSubmit={signUp}>
                 <label className="vh" htmlFor="hem">
                   {TEXT.emailLabel}
                 </label>
