@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import { storageKeys } from '../config/site'
-import { payMethods } from '../data/payMethods'
 
 /** The typed fields of the checkout form. */
 export interface CheckoutFields {
@@ -11,8 +10,6 @@ export interface CheckoutFields {
   sector: string
   address: string
   notes: string
-  /** mobile money number, when paying with a different number */
-  momoNumber: string
 }
 
 export type FieldName = keyof CheckoutFields
@@ -20,21 +17,14 @@ export type FieldName = keyof CheckoutFields
 export interface CheckoutForm extends CheckoutFields {
   /** "Email me about new drops" */
   marketing: boolean
-  /** "Pay with the number above" */
-  samePhone: boolean
-  /** id from data/payMethods.ts */
-  payMethod: string
 }
 
 export const COUNTRY_CODE = '+250'
-/** ids in data/payMethods.ts that change the form */
-const MOMO_METHOD = 'momo'
-const CARD_METHOD = 'card'
 
 /** Fields checked on submit, in the order they appear (the first wrong one gets focus). */
-const CHECKED_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address', 'momoNumber']
+const CHECKED_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address']
 
-const TEXT_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address', 'notes', 'momoNumber']
+const TEXT_FIELDS: readonly FieldName[] = ['name', 'email', 'phone', 'district', 'sector', 'address', 'notes']
 
 const EMPTY: CheckoutForm = {
   name: '',
@@ -44,10 +34,7 @@ const EMPTY: CheckoutForm = {
   sector: '',
   address: '',
   notes: '',
-  momoNumber: '',
   marketing: false,
-  samePhone: true,
-  payMethod: payMethods[0]?.id ?? '',
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -63,7 +50,6 @@ const MESSAGES = {
   district: 'Choose your district.',
   sector: 'Enter your sector.',
   address: 'Enter a street, house number or landmark.',
-  momoNumber: 'Enter the mobile money number to pay with.',
 }
 
 /** "078 123 4567", "+250781234567" or "781234567" -> "781234567"; "" when it isn't a Rwandan mobile number. */
@@ -74,9 +60,6 @@ export function normalizePhone(value: string): string {
   if (digits.startsWith('0')) digits = digits.slice(1)
   return LOCAL_MOBILE_PATTERN.test(digits) ? digits : ''
 }
-
-export const paysByMobileMoney = (form: CheckoutForm) => form.payMethod === MOMO_METHOD
-export const paysByCard = (form: CheckoutForm) => form.payMethod === CARD_METHOD
 
 /** The error message for one field ("" = fine). */
 function errorFor(field: FieldName, form: CheckoutForm): string {
@@ -94,8 +77,6 @@ function errorFor(field: FieldName, form: CheckoutForm): string {
       return value.trim() ? '' : MESSAGES.sector
     case 'address':
       return value.trim().length >= MIN_ADDRESS ? '' : MESSAGES.address
-    case 'momoNumber':
-      return paysByMobileMoney(form) && !form.samePhone && !normalizePhone(value) ? MESSAGES.momoNumber : ''
     default:
       return ''
   }
@@ -107,8 +88,6 @@ function load(): CheckoutForm {
     const form = { ...EMPTY }
     for (const field of TEXT_FIELDS) if (typeof saved[field] === 'string') form[field] = saved[field]
     form.marketing = saved.marketing === true
-    form.samePhone = saved.samePhone !== false
-    if (payMethods.some((m) => m.id === saved.payMethod)) form.payMethod = saved.payMethod as string
     return form
   } catch {
     return { ...EMPTY }
@@ -146,10 +125,9 @@ export function useCheckoutForm() {
     [form],
   )
 
-  /** Changing how to pay clears the mobile money number's error. */
-  const setOption = useCallback((patch: Partial<Pick<CheckoutForm, 'marketing' | 'samePhone' | 'payMethod'>>) => {
-    setForm((current) => ({ ...current, ...patch }))
-    if ('samePhone' in patch || 'payMethod' in patch) setErrors((e) => ({ ...e, momoNumber: '' }))
+  /** "Email me about new drops" */
+  const setMarketing = useCallback((marketing: boolean) => {
+    setForm((current) => ({ ...current, marketing }))
   }, [])
 
   /** Checks every field; returns the first wrong one, or null when all is well. */
@@ -164,5 +142,5 @@ export function useCheckoutForm() {
     return first
   }, [form])
 
-  return { form, errors, setField, blurField, setOption, validate }
+  return { form, errors, setField, blurField, setMarketing, validate }
 }
