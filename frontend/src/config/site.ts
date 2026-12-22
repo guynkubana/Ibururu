@@ -8,7 +8,7 @@
   fingerprint, but the gate is still a light one for casual visitors, not real protection.
 */
 
-const env = import.meta.env
+// each value is read by its full name, so the build only includes the ones used
 
 const flag = (value: string | undefined, fallback: boolean) =>
   value === undefined || value === '' ? fallback : value === 'true'
@@ -21,12 +21,18 @@ export const drop = {
    * Coming Soon Mode in Mugikari opens and closes the site. This is only used when
    * Mugikari can't be reached: false = holding page, true = the full site.
    */
-  live: flag(env.VITE_DROP_LIVE, false),
+  live: flag(import.meta.env.VITE_DROP_LIVE, false),
   /**
    * Fingerprint of the password typed on the holding page (shows the live site for
    * that browser session). Made with `npm run hash-password`; "" = no password works.
+   * Left out of the build when the server gate is on: Vercel checks the password then.
    */
-  passwordHash: text(env.VITE_DROP_PASSWORD_HASH, ''),
+  passwordHash: import.meta.env.VITE_SERVER_GATE === 'true' ? '' : text(import.meta.env.VITE_DROP_PASSWORD_HASH, ''),
+  /**
+   * true on Vercel: the server gate (middleware.ts) only sends this site to visitors
+   * who may see it, so it opens straight away and the password is checked on the server.
+   */
+  serverGate: flag(import.meta.env.VITE_SERVER_GATE, false),
   /** the line under IBURURU on the holding page. */
   note: 'Collection coming soon. Leave your email and we’ll tell you first.',
 }
@@ -36,8 +42,8 @@ export const drop = {
  * design (the store name is how the website identifies itself; there is no secret).
  */
 export const mugikari = {
-  apiBase: text(env.VITE_MUGIKARI_API, 'https://api.mugikari.xyz/api/public'),
-  storeName: text(env.VITE_MUGIKARI_STORE, 'Ibururu'),
+  apiBase: text(import.meta.env.VITE_MUGIKARI_API, 'https://api.mugikari.xyz/api/public'),
+  storeName: text(import.meta.env.VITE_MUGIKARI_STORE, 'Ibururu'),
   /** give up on a request after this long */
   timeoutMs: 15000,
   /** opening the shop or checkout reloads the stock and delivery fee if they are older than this */

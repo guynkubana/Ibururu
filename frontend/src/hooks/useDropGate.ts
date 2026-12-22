@@ -51,5 +51,7 @@ export function useDropGate(store: StoreState) {
   const open = store.hasData ? store.open : drop.live
   const decided = unlocked || store.hasData || store.status === 'error' || waited
 
+  // on Vercel the server already decided: this page is only sent to visitors allowed in
+  if (drop.serverGate) return { live: true, decided: true, unlock }
   return { live: open || unlocked, decided, unlock }
 }
