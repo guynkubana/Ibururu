@@ -1,4 +1,3 @@
-import { next, rewrite } from '@vercel/functions/middleware'
 import { PASS_COOKIE, isStoreOpen, isValidPass, readCookie } from './server/gate'
 
 /*
@@ -9,6 +8,13 @@ import { PASS_COOKIE, isStoreOpen, isValidPass, readCookie } from './server/gate
 export const config = { matcher: ['/', '/index.html', '/assets/:path*'] }
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
+
+/* Vercel's two middleware answers: carry on to the file, or serve another file instead.
+   Written here rather than imported, because the package's CommonJS build breaks on the edge. */
+const next = (headers: Record<string, string> = {}) =>
+  new Response(null, { headers: { ...headers, 'x-middleware-next': '1' } })
+const rewrite = (url: URL, headers: Record<string, string> = {}) =>
+  new Response(null, { headers: { ...headers, 'x-middleware-rewrite': url.toString() } })
 
 export default async function middleware(request: Request): Promise<Response> {
   const { pathname } = new URL(request.url)
@@ -24,7 +30,7 @@ export default async function middleware(request: Request): Promise<Response> {
       process.env.DROP_LIVE === 'true',
     ))
 
-  if (allowed) return page ? next({ headers: NO_STORE }) : next()
-  if (page) return rewrite(new URL('/holding.html', request.url), { headers: NO_STORE })
+  if (allowed) return page ? next(NO_STORE) : next()
+  if (page) return rewrite(new URL('/holding.html', request.url), NO_STORE)
   return new Response('Not found', { status: 404, headers: NO_STORE })
 }
