@@ -116,6 +116,29 @@ Set the host's base folder to `frontend`, the build command to `npm run build`,
 and the output folder to `dist`. Add the `VITE_` settings in the host's
 environment variables (not in a committed file).
 
+### The server gate (Vercel)
+
+On Vercel, `middleware.ts` runs before anything is sent. While Coming Soon Mode is on,
+a visitor without a pass gets only the holding page (`holding.html`), and the shop's
+code (`assets/index-*.js`) is refused. The password goes to `api/unlock.ts`, which
+checks it on the server and sets a signed, HttpOnly pass cookie for 12 hours.
+
+Vercel environment variables:
+
+| Name | Value | Type |
+| --- | --- | --- |
+| `VITE_SERVER_GATE` | `true` | Config |
+| `VITE_MUGIKARI_API` | `https://api.mugikari.xyz/api/public` | Config |
+| `VITE_MUGIKARI_STORE` | `Ibururu` | Config |
+| `DROP_PASSWORD_HASH` | the fingerprint from `npm run hash-password` | Secret |
+| `GATE_SECRET` | 64 random characters (below) | Secret |
+| `DROP_LIVE` | optional: `true` opens the site if Mugikari can't be reached | Config |
+
+Do **not** set `VITE_DROP_PASSWORD_HASH` on Vercel. Make a `GATE_SECRET` with
+`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`;
+changing it signs everyone out. Locally (`npm run dev`) there is no server gate and
+the old browser-only lock is used.
+
 `vercel.json` adds the security headers on Vercel: the Content-Security-Policy only lets
 the page load its own files, Mugikari's API and Cloudinary pictures, and stops other
 sites showing it in a frame. If the site starts using another service (videos hosted
