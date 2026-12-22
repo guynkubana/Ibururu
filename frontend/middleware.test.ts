@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isValidPass, makePass, passCookie, readCookie } from './gate'
+import { isValidPass, makePass, passCookie, readCookie } from './middleware'
 
 const SECRET = 'test-secret-0123456789'
 const NOW = 1_800_000_000_000

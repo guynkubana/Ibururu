@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "middleware.ts", "api", "server"]
+  "include": ["vite.config.ts", "middleware.ts", "middleware.test.ts", "api"]
 }
