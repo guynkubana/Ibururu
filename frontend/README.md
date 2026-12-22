@@ -120,3 +120,4 @@ environment variables (not in a committed file).
 the page load its own files, Mugikari's API and Cloudinary pictures, and stops other
 sites showing it in a frame. If the site starts using another service (videos hosted
 elsewhere, analytics), add that address to the matching rule there, or it is blocked.
+
