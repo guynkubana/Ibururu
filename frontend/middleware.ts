@@ -1,5 +1,5 @@
 import { next, rewrite } from '@vercel/functions/middleware'
-import { PASS_COOKIE, isStoreOpen, isValidPass, readCookie } from './server/gate.ts'
+import { PASS_COOKIE, isStoreOpen, isValidPass, readCookie } from './server/gate'
 
 /*
   Runs on Vercel before a page or the shop's code is sent. While Coming Soon Mode is

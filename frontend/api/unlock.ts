@@ -1,5 +1,5 @@
-import { checkPassword } from '../src/utils/passwordHash.ts'
-import { PASS_HOURS, makePass, passCookie } from '../server/gate.ts'
+import { checkPassword } from '../src/utils/passwordHash'
+import { PASS_HOURS, makePass, passCookie } from '../server/gate'
 
 /*
   POST /api/unlock {"password": "..."}: checks the drop password on Vercel's server
