@@ -11,7 +11,7 @@ export const policy: Policy = {
   legalName: '', // e.g. "IBURURU Ltd, TIN 000000000". Leave "" until you have it: the page then leaves it out.
   email: 'ibururukgl@gmail.com',
   phone: '+250 786 214 800',
-  instagram: '@ibururu.rw',
+  instagram: '@ibururukgl',
   deliveryDays: '2 to 5 working days',
   returnDays: '7',
   refundDays: '7',
