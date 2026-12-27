@@ -52,9 +52,8 @@
   outline-offset: 6px;
 }
 
-/* the small sun logo on sub-pages, a link back home */
+/* the small sun logo on sub-pages, a link back home: the picture for this theme's background */
 .sunmini {
-  --logo: url("/logo.png");
   --lw: var(--logo-w);
   --ch: calc(1.4 * (var(--fs-clock) + 2 * var(--fs-small)));
   display: block;
@@ -64,10 +63,8 @@
   left: var(--gutter);
   width: var(--lw);
   aspect-ratio: var(--logo-ratio);
-  background: var(--fg);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-  transition: background-color var(--t-theme), opacity .3s;
+  background: var(--logo-on-bg) center / contain no-repeat;
+  transition: opacity .3s;
 }
 
 .sunmini:hover {

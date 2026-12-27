@@ -139,18 +139,15 @@
   pointer-events: none;
 }
 
+/* the sun logo on the cover, which is the plate colour */
 .logo {
-  --logo: url("/logo.png");
   position: absolute;
   left: 50%;
   top: 50%;
   width: var(--logo-w);
   aspect-ratio: var(--logo-ratio);
   transform: translate(-50%, -50%);
-  background: var(--plate-fg);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-  transition: background-color var(--t-theme);
+  background: var(--logo-on-plate) center / contain no-repeat;
 }
 
 /* a page of polaroids */

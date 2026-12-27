@@ -18,15 +18,12 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* the sun logo, drawn in the text colour like the one in the header */
+/* the sun logo, the picture for this theme's background like the one in the header */
 .logo {
-  --logo: url("/logo.png");
   display: block;
   width: var(--logo-w);
   aspect-ratio: var(--logo-ratio);
-  background: var(--fg);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
+  background: var(--logo-on-bg) center / contain no-repeat;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -117,6 +114,7 @@
   }
 
   .receipt {
+    --logo-on-bg: var(--logo-for-light); /* paper is light */
     --fg: var(--c-nuit);
     --mute: var(--c-ink-mute);
     --line: var(--c-line-dawn);

@@ -160,10 +160,12 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --content-max: 68rem;                     /* shop and checkout width */
 
-  /* logo */
-  --logo-ratio: 2500 / 2760;
+  /* logo: two pictures, one for light backgrounds and one for dark ones */
+  --logo-for-light: url("/logo-dark.png");  /* the dark-blue logo */
+  --logo-for-dark: url("/logo-light.png");  /* the light logo */
+  --logo-ratio: 1436 / 1552;
   --logo-w: clamp(2.5rem, 4.2vw, 3.2rem);
-  --logo-h-factor: 1.104;                   /* logo height / width */
+  --logo-h-factor: 1.081;                   /* logo height / width */
 
   /* motion */
   --ease-roll: cubic-bezier(.5, 0, .2, 1);  /* plates, sun, drawer, pages */
@@ -249,6 +251,8 @@
   --err: var(--c-error-dawn);
   --hr: var(--c-hole-rim-dark);
   --hr-cover: var(--c-hole-rim-light-cover);
+  --logo-on-bg: var(--logo-for-light);       /* the sun logo on the page background */
+  --logo-on-plate: var(--logo-for-dark);     /* ...and on the wordmark plate colour */
 
   box-sizing: border-box;
   color-scheme: light;
@@ -283,6 +287,8 @@
     --err: var(--c-error-twilight);
     --hr: var(--c-hole-rim-light);
     --hr-cover: var(--c-hole-rim-dark);
+    --logo-on-bg: var(--logo-for-dark);
+    --logo-on-plate: var(--logo-for-light);
     color-scheme: dark;
   }
 }
@@ -307,6 +313,8 @@
   --err: var(--c-error-twilight);
   --hr: var(--c-hole-rim-light);
   --hr-cover: var(--c-hole-rim-dark);
+  --logo-on-bg: var(--logo-for-dark);
+  --logo-on-plate: var(--logo-for-light);
   color-scheme: dark;
 }
 
@@ -329,6 +337,8 @@
   --err: var(--c-error-dawn);
   --hr: var(--c-hole-rim-dark);
   --hr-cover: var(--c-hole-rim-light-cover);
+  --logo-on-bg: var(--logo-for-light);
+  --logo-on-plate: var(--logo-for-dark);
   color-scheme: light;
 }
 
