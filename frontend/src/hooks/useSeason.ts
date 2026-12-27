@@ -1,14 +1,12 @@
 import { useCallback, useLayoutEffect, useState } from 'react'
+import { seasonAt, type Season } from '../utils/seasonByTime'
 
-export type Season = 'dawn' | 'twilight'
+export type { Season }
 
 const SEASON_ATTRIBUTE = 'data-season'
-const DARK_QUERY = '(prefers-color-scheme: dark)'
 
-/** Starts in twilight when the device is in dark mode, otherwise dawn. */
-function initialSeason(): Season {
-  return window.matchMedia?.(DARK_QUERY).matches ? 'twilight' : 'dawn'
-}
+/** Opens in dawn before noon in Kigali and in twilight after (see utils/seasonByTime). */
+const initialSeason = (): Season => seasonAt(new Date())
 
 /** Dawn / twilight: sets data-season on <html>, which switches the theme tokens in global.css. */
 export function useSeason() {
