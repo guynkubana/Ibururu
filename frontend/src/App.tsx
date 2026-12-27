@@ -122,7 +122,7 @@ function App() {
 
       <Header
         sub={sub}
-        showWordmark={!sub && !hold}
+        showWordmark={!sub}
         showPolicies={decided && !(hold && view === 'home')}
         intro={intro}
         inert={passwordOpen}
@@ -137,7 +137,6 @@ function App() {
           onOpenDialog={() => setPasswordOpen(true)}
           onCloseDialog={closePassword}
           onUnlock={tryUnlock}
-          onToggleSeason={toggleSeason}
         />
       )}
 

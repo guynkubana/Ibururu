@@ -7,14 +7,11 @@ import { PasswordDialog } from '../ui/PasswordDialog'
 import styles from './Holding.module.css'
 
 const TEXT = {
-  title: 'IBURURU',
   emailLabel: 'Email',
   emailPlaceholder: 'EMAIL',
   join: 'JOIN',
   knowPassword: 'I know the password',
   policies: 'policies',
-  logoLabel: 'IBURURU: switch between dawn and twilight',
-  logoTitle: 'Switch between dawn and twilight',
   invalid: 'Please enter a valid email.',
   wait: 'One moment…',
   joined: 'You’re on the list. Thank you.',
@@ -30,17 +27,15 @@ interface HoldingProps {
   onOpenDialog: () => void
   onCloseDialog: () => void
   onUnlock: (password: string) => Promise<boolean>
-  onToggleSeason: () => void
 }
 
-/** The holding page shown until the drop is live: logo, sign-up, and the private password window. */
+/** The holding page shown until the drop is live: the note, sign-up, and the private password window. */
 export function Holding({
   hidden,
   dialogOpen,
   onOpenDialog,
   onCloseDialog,
   onUnlock,
-  onToggleSeason,
 }: HoldingProps) {
   const emailRef = useRef<HTMLInputElement>(null)
   const knowRef = useRef<HTMLButtonElement>(null)
@@ -83,7 +78,8 @@ export function Holding({
       {!hidden && (
         <>
           <div className={styles.hold} inert={dialogOpen}>
-            <h1 className={styles.title}>{TEXT.title}</h1>
+            {/* keeps the space of the old name heading, so the note and form stay where they were */}
+            <div className={styles.titleSpace} aria-hidden="true" />
             <p className={styles.note}>{drop.note}</p>
             {!joined && (
               <form className={styles.row} noValidate onSubmit={signUp}>
@@ -118,15 +114,6 @@ export function Holding({
             </button>
             <a href={POLICIES_HREF}>{TEXT.policies}</a>
           </div>
-
-          <button
-            type="button"
-            className={styles.logo}
-            aria-label={TEXT.logoLabel}
-            title={TEXT.logoTitle}
-            onClick={onToggleSeason}
-            inert={dialogOpen}
-          />
         </>
       )}
 

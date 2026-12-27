@@ -45,7 +45,7 @@ function HoldingApp() {
       {view === 'policies' && <Policies hash={hash} shippingFee={shippingFee} />}
       <Header
         sub={view !== 'home'}
-        showWordmark={false}
+        showWordmark={view === 'home'}
         showPolicies={view !== 'home'}
         intro={false}
         inert={passwordOpen}
@@ -57,7 +57,6 @@ function HoldingApp() {
         onOpenDialog={() => setPasswordOpen(true)}
         onCloseDialog={closePassword}
         onUnlock={unlock}
-        onToggleSeason={toggleSeason}
       />
     </Scene>
   )

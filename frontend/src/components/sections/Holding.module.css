@@ -1,31 +1,4 @@
-/* the sun logo, top left: click to switch dawn / twilight */
-.logo {
-  --logo: url("/logo.png");
-  --lw: var(--logo-w);
-  --ch: calc(1.4 * (var(--fs-clock) + 2 * var(--fs-small)));
-  display: block;
-  position: absolute;
-  z-index: var(--z-chrome);
-  top: calc(1.4rem + var(--safe-top) + .5rem + (var(--ch) - var(--lw) * var(--logo-h-factor)) / 2);
-  left: var(--gutter);
-  width: var(--lw);
-  aspect-ratio: var(--logo-ratio);
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  background: var(--fg);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-  transition: background-color var(--t-theme), opacity var(--t-quick);
-}
-
-.logo:hover,
-.logo:focus-visible {
-  opacity: .7;
-  outline: none;
-}
-
-/* the centre: name, note, sign-up */
+/* the centre: note, sign-up */
 .hold {
   display: flex;
   flex-direction: column;
@@ -53,11 +26,13 @@
   }
 }
 
-.title {
-  margin: 0;
-  font-weight: var(--fw-regular);
+/* an empty line the height of the old IBURURU heading (removed: the top bar carries the name) */
+.titleSpace {
   font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: .06em;
+}
+
+.titleSpace::before {
+  content: "\a0";
 }
 
 .note {
