@@ -78,7 +78,7 @@ export function Holding({
     <>
       {!hidden && (
         <>
-          <div className={styles.hold} inert={dialogOpen}>
+          <div className={dialogOpen ? `${styles.hold} ${styles.away}` : styles.hold} inert={dialogOpen}>
             {/* the name is in the wordmark at the top; this heading is for screen readers */}
             <h1 className="vh">{TEXT.brand}</h1>
             <p className={styles.note}>{drop.note}</p>
@@ -106,7 +106,7 @@ export function Holding({
             </div>
           </div>
 
-          <div className={styles.foot} inert={dialogOpen}>
+          <div className={dialogOpen ? `${styles.foot} ${styles.away}` : styles.foot} inert={dialogOpen}>
             <a href={contactLinks.instagram.href} target="_blank" rel="noopener">
               {policy.instagram}
             </a>

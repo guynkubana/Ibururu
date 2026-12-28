@@ -134,3 +134,8 @@
   color: var(--fg);
   outline: none;
 }
+
+/* while the password is open it takes the email box's place, so the centre and the bottom line step aside */
+.away {
+  visibility: hidden;
+}
