@@ -78,6 +78,7 @@ Their API guide: https://mugikari.xyz/llms.txt?storeName=Ibururu
 | Policy details (days, email, phone, legal name, date) | `src/data/policies.ts` |
 | Policy wording | `src/components/sections/Policies.tsx` |
 | Menu links | `src/data/navigation.ts` |
+| Credits (the ">" side of the home menu) | `src/data/credits.ts`: one line each, role and Instagram handle |
 | Time to pay, clock, storage keys | `src/config/site.ts` |
 | The theme the site opens in (dawn before noon on the visitor’s clock, twilight after; clicking IBURURU switches it) | `src/utils/seasonByTime.ts` |
 | Colours, fonts, sizes, timings | `src/styles/global.css` (the tokens at the top) |
