@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { kigaliHour, seasonAt, seasonForHour } from './seasonByTime'
+import { seasonAt, seasonForHour } from './seasonByTime'
 
 describe('seasonForHour', () => {
   it('is dawn from midnight to 11:59 am and twilight from noon to 11:59 pm', () => {
@@ -11,12 +11,11 @@ describe('seasonForHour', () => {
 })
 
 describe('seasonAt', () => {
-  // Kigali is UTC+2 all year
-  it('reads the hour in Kigali, not on the visitor’s device', () => {
-    expect(kigaliHour(new Date('2026-12-27T22:30:00Z'))).toBe(0)
-    expect(seasonAt(new Date('2026-12-27T21:59:00Z'))).toBe('twilight') // 11:59 pm in Kigali
-    expect(seasonAt(new Date('2026-12-27T22:00:00Z'))).toBe('dawn') // 12:00 am
-    expect(seasonAt(new Date('2026-12-28T09:59:00Z'))).toBe('dawn') // 11:59 am
-    expect(seasonAt(new Date('2026-12-28T10:00:00Z'))).toBe('twilight') // 12:00 pm
+  // new Date(y, m, d, h, min) is in the device's own time zone, like a visitor's clock
+  it('reads the hour on the visitor’s own clock', () => {
+    expect(seasonAt(new Date(2026, 11, 28, 0, 0))).toBe('dawn') // 12:00 am
+    expect(seasonAt(new Date(2026, 11, 28, 11, 59))).toBe('dawn') // 11:59 am
+    expect(seasonAt(new Date(2026, 11, 28, 12, 0))).toBe('twilight') // 12:00 pm
+    expect(seasonAt(new Date(2026, 11, 28, 23, 59))).toBe('twilight') // 11:59 pm
   })
 })

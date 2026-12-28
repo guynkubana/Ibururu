@@ -79,7 +79,7 @@ Their API guide: https://mugikari.xyz/llms.txt?storeName=Ibururu
 | Policy wording | `src/components/sections/Policies.tsx` |
 | Menu links | `src/data/navigation.ts` |
 | Time to pay, clock, storage keys | `src/config/site.ts` |
-| The theme the site opens in (dawn before noon in Kigali, twilight after) | `src/utils/seasonByTime.ts` |
+| The theme the site opens in (dawn before noon on the visitor’s clock, twilight after; clicking IBURURU switches it) | `src/utils/seasonByTime.ts` |
 | Colours, fonts, sizes, timings | `src/styles/global.css` (the tokens at the top) |
 | Browser-tab icon | replace `public/favicon-light.png` (dark logo, for light tabs) and `public/favicon-dark.png` (light logo, for dark tabs): same names, square PNG, 192×192 or larger. `src/utils/themeFavicon.ts` picks one from the visitor's light/dark setting |
 | Phone home-screen icon and old-browser icon | `public/apple-touch-icon.png` (180×180, solid background) and `public/favicon.ico` |
