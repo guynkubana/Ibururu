@@ -26,15 +26,6 @@
   }
 }
 
-/* an empty line the height of the old IBURURU heading (removed: the top bar carries the name) */
-.titleSpace {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.titleSpace::before {
-  content: "\a0";
-}
-
 .note {
   margin: 1.2rem 0 1.7rem;
   font-size: clamp(.95rem, 1.6vw, 1.15rem);

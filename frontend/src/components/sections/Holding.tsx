@@ -7,6 +7,7 @@ import { PasswordDialog } from '../ui/PasswordDialog'
 import styles from './Holding.module.css'
 
 const TEXT = {
+  brand: 'IBURURU',
   emailLabel: 'Email',
   emailPlaceholder: 'EMAIL',
   join: 'JOIN',
@@ -78,8 +79,8 @@ export function Holding({
       {!hidden && (
         <>
           <div className={styles.hold} inert={dialogOpen}>
-            {/* keeps the space of the old name heading, so the note and form stay where they were */}
-            <div className={styles.titleSpace} aria-hidden="true" />
+            {/* the name is in the wordmark at the top; this heading is for screen readers */}
+            <h1 className="vh">{TEXT.brand}</h1>
             <p className={styles.note}>{drop.note}</p>
             {!joined && (
               <form className={styles.row} noValidate onSubmit={signUp}>
