@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type SubmitEvent, type MouseEvent } from 'react'
 import { maxLengths } from '../../config/site'
+import { Button } from './Button'
 import styles from './PasswordDialog.module.css'
 
 const TEXT = {
-  title: 'ENTER STORE PASSWORD',
+  title: 'password',
   label: 'Password',
-  placeholder: '*****',
-  show: 'show',
-  hide: 'hide',
-  enter: 'ENTER',
-  close: 'Close',
+  show: 'Show password',
+  hide: 'Hide password',
+  enter: 'enter',
+  back: 'back',
   wrong: 'Incorrect password.',
 }
 
@@ -22,7 +22,10 @@ interface PasswordDialogProps {
   onUnlock: (password: string) => Promise<boolean>
 }
 
-/** The private-access window on the holding page. Mounted only while open, so it always starts empty. */
+/**
+ * The private-access window on the holding page: no card, it takes the email box's place on the sky.
+ * Mounted only while open, so it always starts empty.
+ */
 export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
   const [value, setValue] = useState('')
   const [visible, setVisible] = useState(false)
@@ -70,9 +73,6 @@ export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
       onClick={closeOnBackdrop}
     >
       <div className={styles.card} ref={cardRef}>
-        <button type="button" className={styles.close} aria-label={TEXT.close} onClick={onClose}>
-          &times;
-        </button>
         <h2 className={styles.title} id="pwt">
           {TEXT.title}
         </h2>
@@ -85,28 +85,30 @@ export function PasswordDialog({ onClose, onUnlock }: PasswordDialogProps) {
               ref={inputRef}
               id="hpw"
               type={visible ? 'text' : 'password'}
-              placeholder={TEXT.placeholder}
               autoComplete="current-password"
               maxLength={maxLengths.password}
               value={value}
               onChange={(event) => setValue(event.target.value)}
             />
+            {/* the eye icon; crossed out while the password is shown */}
             <button
               type="button"
               className={styles.show}
+              aria-label={visible ? TEXT.hide : TEXT.show}
               aria-pressed={visible}
               onClick={() => setVisible((v) => !v)}
-            >
-              {visible ? TEXT.hide : TEXT.show}
-            </button>
+            />
           </div>
-          <button className={styles.enter} type="submit">
+          <Button className={styles.enter} type="submit">
             {TEXT.enter}
-          </button>
+          </Button>
         </form>
         <div className={styles.error} role="status">
           {error}
         </div>
+        <button type="button" className={styles.back} onClick={onClose}>
+          {TEXT.back}
+        </button>
       </div>
     </div>
   )
