@@ -134,6 +134,7 @@
 
   --c-line-dawn: rgba(27, 42, 65, .7);
   --c-line-twilight: rgba(245, 241, 234, .6);
+  --c-veil-soft: rgba(18, 19, 28, .22);   /* behind the credits window */
   --c-veil: rgba(18, 19, 28, .35);        /* scrim behind the bag drawer */
   --c-veil-strong: rgba(18, 19, 28, .45); /* album shadow */
   --c-veil-deep: rgba(18, 19, 28, .86);   /* magnified photo backdrop */
@@ -171,6 +172,7 @@
   --ease-roll: cubic-bezier(.5, 0, .2, 1);  /* plates, sun, drawer, pages */
   --ease-lift: cubic-bezier(.3, .7, .3, 1); /* cards, polaroids, product info */
   --ease-zoom: cubic-bezier(.4, 0, .1, 1);  /* picture grow / magnify */
+  --ease-slide: cubic-bezier(.65, 0, .25, 1); /* menu panes sliding */
   --t-theme: .9s;                           /* dawn <-> twilight colour change */
   --t-quick: .25s;
   --t-fade: .8s;
@@ -183,7 +185,7 @@
   --z-scrim: 4;
   --z-drawer: 5;
   --z-modal: 6;                             /* product view, password window */
-  --z-flight: 7;                            /* picture moving between card and view, zoom layer */
+  --z-flight: 7;                            /* picture moving between card and view, zoom layer, credits */
 
   /* film grain textures (dark grain on light, light grain on dark) */
   --gk: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

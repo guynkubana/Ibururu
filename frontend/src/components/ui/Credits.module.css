@@ -1,0 +1,110 @@
+/* over the whole home page, which shows through lightly blurred; a click outside the window closes it */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-flight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--c-veil-soft);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  animation: appear .35s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(23rem, 100%);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  text-align: left;
+  font-weight: var(--fw-regular);
+  box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .28);
+}
+
+/* the sky gradient behind the text, with the page grain over it */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: var(--gop);
+}
+
+.body {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.body h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-plate);
+}
+
+.body p {
+  margin: .55rem 0 0;
+  font-size: clamp(.78rem, 3.6vw, .92rem);
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--mute);
+}
+
+/* the smallest phones: the longest line no longer fits on one line, so it wraps instead of being cut off */
+@media (max-width: 379px) {
+  .body p {
+    white-space: normal;
+  }
+}
+
+.body a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+}
+
+.body a:hover,
+.body a:focus-visible {
+  border-bottom-color: var(--fg);
+  outline: none;
+}
+
+.close {
+  position: absolute;
+  z-index: 3;
+  top: .6rem;
+  right: .8rem;
+  font: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
