@@ -59,18 +59,9 @@
   left: var(--gutter);
 }
 
-/* sub-pages: one long horizon line under the whole header */
+/* sub-pages: the header keeps the spacing it had with the old horizon line (now removed); pages still scroll in below it */
 .sub {
   align-items: flex-end;
-}
-
-.sub::after {
-  content: "";
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: -.7rem;
-  border-bottom: 1px solid var(--line);
 }
 
 .sub .brand {
