@@ -114,15 +114,15 @@ middleware.ts      the server gate: decides which page a visitor gets (Vercel)
 api/unlock.ts      checks the drop password on the server and gives the pass cookie (Vercel)
 vercel.json        security headers for the live site
 scripts/           hash-password.mjs (makes the password fingerprint)
-public/            files served as they are: logos, icons, fonts, film videos
+public/            files served as they are: wordmark, logos, icons, fonts, film videos
 src/
   components/
     layout/        the frame: Scene, Header, Menu
     sections/      one per page: Holding, Shop, Checkout, Order, Film, Lookbook, Policies, Contact
-    ui/            reusable pieces: Button, Horizon, ProductCard, CartDrawer, …
+    ui/            reusable pieces: Button, Horizon, ProductCard, CartDrawer, PasswordDialog, Credits, …
   config/site.ts   settings (reads .env.local)
   api/             talks to Mugikari and turns its products into ours
-  data/            content: product looks, policies, menu, film, lookbook, districts
+  data/            content: product looks, policies, menu, credits, film, lookbook, districts
   hooks/           behaviour: cart, checkout form, routing, season, album…
   styles/global.css  the only global stylesheet: tokens, dawn/twilight themes, base
   types/           the shape of products, cart lines, policies, media
