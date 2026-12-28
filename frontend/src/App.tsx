@@ -50,12 +50,14 @@ function App() {
   }, [view, refresh])
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
+  const [creditsOpen, setCreditsOpen] = useState(false)
 
-  // going to another page closes the cart
+  // going to another page closes the cart and the credits
   const [lastHash, setLastHash] = useState(hash)
   if (hash !== lastHash) {
     setLastHash(hash)
     setCartOpen(false)
+    setCreditsOpen(false)
   }
 
   const hold = !live
@@ -125,7 +127,7 @@ function App() {
         showWordmark={!sub}
         showPolicies={decided && !(hold && view === 'home')}
         intro={intro}
-        inert={passwordOpen}
+        inert={passwordOpen || creditsOpen}
         onToggleSeason={toggleSeason}
         cartButton={showCartButton && <CartButton count={cart.count} onOpen={openCart} />}
       />
@@ -140,7 +142,7 @@ function App() {
         />
       )}
 
-      {!hold && !sub && <Menu intro={intro} />}
+      {!hold && !sub && <Menu intro={intro} creditsOpen={creditsOpen} onCredits={setCreditsOpen} />}
 
       {live && (
         <CartDrawer
