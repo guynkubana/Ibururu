@@ -12,39 +12,38 @@
   padding-top: calc(1.4rem + var(--safe-top));
 }
 
-/* the wordmark: a dark plate running in from the left edge; click to switch dawn / twilight */
+/* the wordmark: the IBURURU lettering in the theme's text colour; on the home page a click switches dawn / twilight */
 .wordmark {
   position: relative;
   display: flex;
   align-items: center;
-  width: 50vw;
-  height: 1.5em;
-  overflow: hidden;
+  width: max-content;
+  height: 2.3em;
   font-size: var(--fs-plate);
-  font-weight: var(--fw-regular);
   line-height: 1;
-  letter-spacing: var(--ls-plate);
-  margin-left: calc(-1 * var(--gutter));
-  padding: 0 0 0 var(--gutter);
-  color: var(--plate-fg);
-  background: var(--plate);
+  color: var(--fg);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: letter-spacing .45s var(--ease-roll), background-color var(--t-theme), color var(--t-theme);
+  transition: color var(--t-theme);
 }
 
-.wordmark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--pgrain);
-  opacity: var(--plate-grain-opacity);
-  pointer-events: none;
+/* the lettering picture is a cut-out shape filled with the text colour, so one file serves both themes */
+.letters {
+  display: block;
+  height: 1.7em;
+  aspect-ratio: 616 / 144;
+  background: currentColor;
+  -webkit-mask: url("/wordmark.png") left center / contain no-repeat;
+  mask: url("/wordmark.png") left center / contain no-repeat;
+  transform-origin: left center;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform .3s cubic-bezier(.22, .61, .36, 1), background-color var(--t-theme);
 }
 
-.wordmark:hover,
-.wordmark:focus-visible {
-  letter-spacing: .07em;
+.wordmark:hover .letters,
+.wordmark:focus-visible .letters {
+  transform: scale(1.04);
 }
 
 .wordmark:focus-visible {
@@ -52,31 +51,15 @@
   outline-offset: 6px;
 }
 
-/* the small sun logo on sub-pages, a link back home: the picture for this theme's background */
-.sunmini {
-  --lw: var(--logo-w);
-  --ch: calc(1.4 * (var(--fs-clock) + 2 * var(--fs-small)));
-  display: block;
+/* on sub-pages the wordmark stays at the top, in the same place as on the home page, and links home */
+.pinned {
   position: absolute;
   z-index: var(--z-chrome);
-  top: calc(1.4rem + var(--safe-top) + .5rem + (var(--ch) - var(--lw) * var(--logo-h-factor)) / 2);
+  top: calc(1.4rem + var(--safe-top));
   left: var(--gutter);
-  width: var(--lw);
-  aspect-ratio: var(--logo-ratio);
-  background: var(--logo-on-bg) center / contain no-repeat;
-  transition: opacity .3s;
 }
 
-.sunmini:hover {
-  opacity: .7;
-}
-
-.sunmini:focus-visible {
-  opacity: .7;
-  outline: none;
-}
-
-/* sub-pages: one long horizon line under the whole header, the sun resting on it at the left */
+/* sub-pages: one long horizon line under the whole header */
 .sub {
   align-items: flex-end;
 }
@@ -94,13 +77,12 @@
   margin-bottom: -.7rem;
 }
 
-/* intro: the plate rolls in from the left, the word follows */
+/* intro: the wordmark rolls in from the left, the letters follow */
 .intro .wordmark {
   animation: rollIn 1.5s var(--ease-roll) both;
 }
 
-.intro .wordmark span {
-  display: inline-block;
+.intro .wordmark .letters {
   animation: followIn 1.3s var(--ease-roll) .55s both;
 }
 

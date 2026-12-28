@@ -10,9 +10,9 @@ const TEXT = {
 }
 
 interface HeaderProps {
-  /** on a sub-page: the small sun logo and a horizon line replace the wordmark */
+  /** on a sub-page: the wordmark links back home and a horizon line runs under the header */
   sub: boolean
-  /** the wordmark plate (home page of the live site only) */
+  /** the wordmark that switches dawn / twilight (home page) */
   showWordmark: boolean
   showPolicies: boolean
   intro: boolean
@@ -21,6 +21,9 @@ interface HeaderProps {
   onToggleSeason: () => void
   cartButton?: ReactNode
 }
+
+/** The IBURURU lettering (public/wordmark.png), drawn in the theme's text colour. */
+const Letters = () => <span className={styles.letters} role="img" aria-label={TEXT.brand} />
 
 export function Header({
   sub,
@@ -46,10 +49,14 @@ export function Header({
               onToggleSeason()
             }}
           >
-            <span>{TEXT.brand}</span>
+            <Letters />
           </a>
         )}
-        {sub && <a className={styles.sunmini} href={HOME_HREF} aria-label={TEXT.backHome} />}
+        {sub && (
+          <a className={`${styles.wordmark} ${styles.pinned}`} href={HOME_HREF} aria-label={TEXT.backHome}>
+            <Letters />
+          </a>
+        )}
       </div>
       <Clock cartButton={cartButton} showPolicies={showPolicies} />
     </header>
