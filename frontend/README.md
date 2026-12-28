@@ -83,7 +83,8 @@ Their API guide: https://mugikari.xyz/llms.txt?storeName=Ibururu
 | Colours, fonts, sizes, timings | `src/styles/global.css` (the tokens at the top) |
 | Browser-tab icon | replace `public/favicon-light.png` (dark logo, for light tabs) and `public/favicon-dark.png` (light logo, for dark tabs): same names, square PNG, 192×192 or larger. `src/utils/themeFavicon.ts` picks one from the visitor's light/dark setting |
 | Phone home-screen icon and old-browser icon | `public/apple-touch-icon.png` (180×180, solid background) and `public/favicon.ico` |
-| Sun logo on the site (header, lookbook cover, receipt) | replace `public/logo-dark.png` (dark logo, shown on light backgrounds) and `public/logo-light.png` (light logo, shown on dark backgrounds): same names, transparent PNG. Each theme picks one in `src/styles/global.css` (`--logo-on-bg`, `--logo-on-plate`) |
+| IBURURU wordmark (top left on every page) | replace `public/wordmark.png`: same name, the lettering as a transparent PNG cut-out (any colour; the site fills it with the theme's text colour). If the new picture has a different shape, change `aspect-ratio: 616 / 144` in `src/components/layout/Header.module.css` |
+| Sun logo on the site (lookbook cover, receipt) | replace `public/logo-dark.png` (dark logo, shown on light backgrounds) and `public/logo-light.png` (light logo, shown on dark backgrounds): same names, transparent PNG. Each theme picks one in `src/styles/global.css` (`--logo-on-bg`, `--logo-on-plate`) |
 
 ## Film videos
 
