@@ -1,4 +1,4 @@
-# IBURURU — website
+# IBURURU
 
 The IBURURU shop, built with React, TypeScript and Vite. Styles use CSS Modules
 (one `.module.css` next to each component) plus one global stylesheet.
